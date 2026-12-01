@@ -4,6 +4,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -40,6 +41,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<vector<int>> points1 = {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}};
@@ -47,9 +56,4 @@ void test_solution() {
 
     vector<vector<int>> points2 = {{3, 12}, {-2, 5}, {-4, 1}};
     assert(sol.minCostConnectPoints(points2) == 18);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

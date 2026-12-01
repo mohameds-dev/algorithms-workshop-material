@@ -3,6 +3,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -30,6 +31,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<vector<int>> grid1 = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}};
@@ -37,9 +46,4 @@ void test_solution() {
 
     vector<vector<int>> grid2 = {{0, 1}, {0, 0}};
     assert(sol.uniquePathsWithObstacles(grid2) == 1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

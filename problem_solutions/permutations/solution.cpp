@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 #include <cassert>
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -30,6 +31,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<int> nums = {1, 2, 3};
@@ -37,9 +46,4 @@ void test_solution() {
     assert(res.size() == 6);
     vector<int> single = {1};
     assert(sol.permute(single) == vector<vector<int>>{{1}});
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

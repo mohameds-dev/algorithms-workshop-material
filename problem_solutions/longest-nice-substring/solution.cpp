@@ -1,6 +1,7 @@
 #include <cassert>
 #include <bits/stdc++.h>
 using namespace std;
+void test_solution();
 class Solution {
 public:
     bool char_exists_in_both_cases(char c, const string &s){
@@ -38,14 +39,17 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     assert(sol.longestNiceSubstring("YazaAay") == "aAa");
     assert(sol.longestNiceSubstring("Bb") == "Bb");
     assert(sol.longestNiceSubstring("c") == "");
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

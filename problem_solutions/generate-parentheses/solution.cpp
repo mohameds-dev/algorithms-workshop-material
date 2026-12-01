@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 private:
@@ -42,6 +43,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<string> res1 = sol.generateParenthesis(1);
@@ -51,9 +60,4 @@ void test_solution() {
     unordered_set<string> actual(res3.begin(), res3.end());
     unordered_set<string> expected = {"((()))", "(()())", "(())()", "()(())", "()()()"};
     assert(actual == expected);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

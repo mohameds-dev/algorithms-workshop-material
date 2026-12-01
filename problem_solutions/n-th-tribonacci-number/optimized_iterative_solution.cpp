@@ -1,6 +1,7 @@
 #include <cassert>
 #include <bits/stdc++.h>
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -22,13 +23,16 @@ public:
     }
 };
 
-void test_solution() {
-    Solution sol;
-    assert(sol.tribonacci(4) == 4);
-    assert(sol.tribonacci(25) == 1389537);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    Solution sol;
+    assert(sol.tribonacci(4) == 4);
+    assert(sol.tribonacci(25) == 1389537);
 }

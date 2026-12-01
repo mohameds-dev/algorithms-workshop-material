@@ -3,6 +3,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -37,6 +38,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<int> nums1 = {1, 2, 3, 4};
@@ -46,9 +55,4 @@ void test_solution() {
     vector<int> nums2 = {-1, 1, 0, -3, 3};
     vector<int> expected2 = {0, 0, 9, 0, 0};
     assert(sol.productExceptSelf(nums2) == expected2);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

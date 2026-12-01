@@ -3,6 +3,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 private:
@@ -51,6 +52,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<vector<char>> grid1 = {
@@ -68,9 +77,4 @@ void test_solution() {
         {'0', '0', '0', '1', '1'}
     };
     assert(sol.numIslands(grid2) == 3);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

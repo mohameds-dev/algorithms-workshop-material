@@ -4,6 +4,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -27,13 +28,16 @@ public:
     }
 };
 
-void test_solution() {
-    Solution sol;
-    assert(sol.isAnagram("anagram", "nagaram") == true);
-    assert(sol.isAnagram("rat", "car") == false);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    Solution sol;
+    assert(sol.isAnagram("anagram", "nagaram") == true);
+    assert(sol.isAnagram("rat", "car") == false);
 }

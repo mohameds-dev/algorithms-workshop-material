@@ -3,6 +3,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -17,14 +18,17 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     assert(sol.uniquePaths(3, 7) == 28);
     assert(sol.uniquePaths(3, 2) == 3);
     assert(sol.uniquePaths(3, 3) == 6);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

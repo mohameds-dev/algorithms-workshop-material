@@ -1,6 +1,7 @@
 #include <bits/stdc++.h>
 #include <cassert>
 using namespace std;
+void test_solution();
 
 // Fills p[index:] and, once every position is filled, stores one social
 // permutation. used[v] marks whether value v is already assigned.
@@ -40,15 +41,18 @@ void printSocialPermutations(int n) {
     }
 }
 
-void test_solution() {
-    vector<vector<int>> perms3 = getSocialPermutations(3);
-    vector<vector<int>> expected3 = {{1, 2, 0}, {2, 0, 1}};
-    assert(perms3 == expected3);
-    assert(getSocialPermutations(2).empty());
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
     // printSocialPermutations(3);
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    vector<vector<int>> perms3 = getSocialPermutations(3);
+    vector<vector<int>> expected3 = {{1, 2, 0}, {2, 0, 1}};
+    assert(perms3 == expected3);
+    assert(getSocialPermutations(2).empty());
 }

@@ -4,6 +4,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 private:
@@ -61,14 +62,17 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     assert(sol.solveNQueens(4).size() == 2);
     vector<vector<string>> expected1 = {{"Q"}};
     assert(sol.solveNQueens(1) == expected1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

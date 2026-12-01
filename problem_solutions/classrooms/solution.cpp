@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 struct Class {
     int start, end;
@@ -41,12 +42,6 @@ int max_scheduled_activities(int num_rooms, vector<Class> classes) {
     return answer;
 }
 
-void test_solution() {
-    // 3 activities, 2 classrooms: [1, 2], [2, 3], [1, 3] -> 2
-    assert(max_scheduled_activities(2, {{1, 2}, {2, 3}, {1, 3}}) == 2);
-    // Single room, strictly disjoint activities (start > prev end)
-    assert(max_scheduled_activities(1, {{1, 4}, {2, 5}, {5, 6}}) == 2);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
@@ -61,4 +56,13 @@ int main() {
     }
     */
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    // 3 activities, 2 classrooms: [1, 2], [2, 3], [1, 3] -> 2
+    assert(max_scheduled_activities(2, {{1, 2}, {2, 3}, {1, 3}}) == 2);
+    // Single room, strictly disjoint activities (start > prev end)
+    assert(max_scheduled_activities(1, {{1, 4}, {2, 5}, {5, 6}}) == 2);
 }

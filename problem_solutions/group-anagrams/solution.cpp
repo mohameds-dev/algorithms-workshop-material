@@ -6,6 +6,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -26,6 +27,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
@@ -38,9 +47,4 @@ void test_solution() {
     vector<vector<string>> expected = {{"ate", "eat", "tea"}, {"bat"}, {"nat", "tan"}};
     sort(expected.begin(), expected.end());
     assert(result == expected);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

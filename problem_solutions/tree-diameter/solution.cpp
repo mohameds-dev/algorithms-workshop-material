@@ -2,6 +2,7 @@
 #include <cassert>
 
 using namespace std;
+void test_solution();
 
 int findTreeDiameter(int n, const vector<pair<int, int>>& edges) {
     if (n <= 1) return 0;
@@ -39,10 +40,6 @@ int findTreeDiameter(int n, const vector<pair<int, int>>& edges) {
     return max_distance;
 }
 
-void test_solution() {
-    assert(findTreeDiameter(5, {{1, 2}, {1, 3}, {3, 4}, {3, 5}}) == 3);
-    assert(findTreeDiameter(1, {}) == 0);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
@@ -55,4 +52,11 @@ int main() {
     }
     */
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    assert(findTreeDiameter(5, {{1, 2}, {1, 3}, {3, 4}, {3, 5}}) == 3);
+    assert(findTreeDiameter(1, {}) == 0);
 }

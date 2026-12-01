@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Interval {
 public:
@@ -39,6 +40,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<Interval> t1 = {{0, 30}, {5, 10}, {15, 20}};
@@ -46,9 +55,4 @@ void test_solution() {
 
     vector<Interval> t2 = {{2, 7}};
     assert(sol.minMeetingRooms(t2) == 1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 private:
@@ -71,6 +72,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<vector<int>> edgeList1 = {{0, 1, 2}, {1, 2, 4}, {2, 0, 8}, {1, 0, 16}};
@@ -82,9 +91,4 @@ void test_solution() {
     vector<vector<int>> queries2 = {{0, 4, 14}, {1, 4, 13}};
     vector<bool> expected2 = {true, false};
     assert(sol.distanceLimitedPathsExist(5, edgeList2, queries2) == expected2);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

@@ -4,6 +4,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 const long long INF = 1e18;
 
@@ -43,6 +44,14 @@ vector<long long> dijkstra(int num_cities, const vector<vector<Edge>>& adj, int 
     return dist;
 }
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     // CSES 1671 sample test case:
     // 3 cities, 3 flights: 1->2 (cost 6), 1->3 (cost 2), 3->2 (cost 1)
@@ -56,9 +65,4 @@ void test_solution() {
     assert(dist[1] == 0);
     assert(dist[2] == 3);
     assert(dist[3] == 2);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

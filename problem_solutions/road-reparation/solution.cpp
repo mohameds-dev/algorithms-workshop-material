@@ -2,6 +2,7 @@
 #include <cassert>
 
 using namespace std;
+void test_solution();
 
 long long minRepairCost(int n, vector<tuple<int, int, int>> edges) {
     vector<int> parent(n + 1);
@@ -44,13 +45,6 @@ long long minRepairCost(int n, vector<tuple<int, int, int>> edges) {
     return (edges_added == n - 1) ? total_cost : -1;
 }
 
-void test_solution() {
-    vector<tuple<int, int, int>> edges = {
-        {1, 2, 3}, {2, 3, 5}, {2, 4, 2}, {3, 4, 8}, {5, 1, 7}, {5, 4, 4}
-    };
-    assert(minRepairCost(5, edges) == 14);
-    assert(minRepairCost(3, {{1, 2, 10}}) == -1);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
@@ -69,4 +63,14 @@ int main() {
     }
     */
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    vector<tuple<int, int, int>> edges = {
+        {1, 2, 3}, {2, 3, 5}, {2, 4, 2}, {3, 4, 8}, {5, 1, 7}, {5, 4, 4}
+    };
+    assert(minRepairCost(5, edges) == 14);
+    assert(minRepairCost(3, {{1, 2, 10}}) == -1);
 }

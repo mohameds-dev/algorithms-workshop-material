@@ -73,15 +73,20 @@ if __name__ == "__main__":
 ### C++20 Pattern
 ```cpp
 #include <cassert>
+using namespace std;
+void test_solution();
 
-void test_solution() {
-    Solution sol;
-    assert(sol.method(...) == expected_value);
-}
+// ... solution code ...
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
     return 0;
+}
+
+// testing code
+void test_solution() {
+    Solution sol;
+    assert(sol.method(...) == expected_value);
 }
 ```
 

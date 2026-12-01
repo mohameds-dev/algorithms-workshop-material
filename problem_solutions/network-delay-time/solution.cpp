@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 struct Edge {
     int to;
@@ -65,6 +66,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     // Test case 1: Standard reachable network
@@ -77,9 +86,4 @@ void test_solution() {
 
     // Test case 3: Single directed edge reachable
     assert(sol.networkDelayTime(times2, 2, 1) == 1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

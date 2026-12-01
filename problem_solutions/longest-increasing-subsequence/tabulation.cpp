@@ -3,6 +3,7 @@
 #include <algorithm>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -30,6 +31,14 @@ public:
 
 #include <iostream>
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<int> nums1 = {10, 9, 2, 5, 3, 7, 101, 18};
@@ -38,9 +47,4 @@ void test_solution() {
     assert(sol.lengthOfLIS(nums2) == 4);
     vector<int> nums3 = {7, 7, 7, 7, 7, 7, 7};
     assert(sol.lengthOfLIS(nums3) == 1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

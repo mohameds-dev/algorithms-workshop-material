@@ -5,6 +5,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -28,6 +29,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<int> nums1 = {100, 4, 200, 1, 3, 2};
@@ -38,9 +47,4 @@ void test_solution() {
 
     vector<int> nums3 = {};
     assert(sol.longestConsecutive(nums3) == 0);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

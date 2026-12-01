@@ -1,6 +1,7 @@
 #include <cassert>
 #include <bits/stdc++.h>
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -21,6 +22,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     assert(sol.fib(0) == 0);
@@ -28,9 +37,4 @@ void test_solution() {
     assert(sol.fib(2) == 1);
     assert(sol.fib(3) == 2);
     assert(sol.fib(4) == 3);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

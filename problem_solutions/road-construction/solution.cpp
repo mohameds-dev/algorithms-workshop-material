@@ -2,6 +2,7 @@
 #include <cassert>
 
 using namespace std;
+void test_solution();
 
 vector<pair<int, int>> processRoads(int n, const vector<pair<int, int>>& roads) {
     vector<int> parent_node(n + 1);
@@ -42,11 +43,6 @@ vector<pair<int, int>> processRoads(int n, const vector<pair<int, int>>& roads) 
     return result;
 }
 
-void test_solution() {
-    vector<pair<int, int>> roads = {{1, 2}, {3, 4}, {2, 3}};
-    vector<pair<int, int>> expected = {{3, 2}, {2, 2}, {1, 4}};
-    assert(processRoads(4, roads) == expected);
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
@@ -61,4 +57,12 @@ int main() {
     }
     */
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    vector<pair<int, int>> roads = {{1, 2}, {3, 4}, {2, 3}};
+    vector<pair<int, int>> expected = {{3, 2}, {2, 2}, {1, 4}};
+    assert(processRoads(4, roads) == expected);
 }

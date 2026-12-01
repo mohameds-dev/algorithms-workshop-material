@@ -6,6 +6,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 class Solution {
 public:
@@ -45,6 +46,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     vector<char> tasks1 = {'A', 'A', 'A', 'B', 'B', 'B'};
@@ -55,9 +64,4 @@ void test_solution() {
 
     vector<char> tasks3 = {'A', 'A', 'A', 'B', 'B', 'B'};
     assert(sol.leastInterval(tasks3, 3) == 10);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }

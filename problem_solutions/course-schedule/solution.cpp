@@ -2,6 +2,7 @@
 #include <cassert>
 
 using namespace std;
+void test_solution();
 
 vector<int> findOrder(int n, const vector<pair<int, int>>& prerequisites) {
     vector<int> in_degree(n + 1, 0);
@@ -39,11 +40,6 @@ vector<int> findOrder(int n, const vector<pair<int, int>>& prerequisites) {
     return top_sorted;
 }
 
-void test_solution() {
-    vector<int> expected1 = {1, 2, 3, 4};
-    assert(findOrder(4, {{1, 2}, {2, 3}, {3, 4}}) == expected1);
-    assert(findOrder(2, {{1, 2}, {2, 1}}).empty());
-}
 
 int main() {
     test_solution(); // Comment this out to run with custom inputs
@@ -64,4 +60,12 @@ int main() {
     }
     */
     return 0;
+}
+
+
+// testing code
+void test_solution() {
+    vector<int> expected1 = {1, 2, 3, 4};
+    assert(findOrder(4, {{1, 2}, {2, 3}, {3, 4}}) == expected1);
+    assert(findOrder(2, {{1, 2}, {2, 1}}).empty());
 }

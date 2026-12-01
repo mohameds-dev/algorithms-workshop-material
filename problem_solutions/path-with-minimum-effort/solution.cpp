@@ -6,6 +6,7 @@
 #include <vector>
 
 using namespace std;
+void test_solution();
 
 struct Cell {
     int effort;
@@ -66,6 +67,14 @@ public:
     }
 };
 
+
+int main() {
+    test_solution(); // Comment this out to run with custom inputs
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     Solution sol;
     // Test case 1: Standard 3x3 grid with bottleneck path
@@ -75,9 +84,4 @@ void test_solution() {
     // Test case 2: Grid with effort 1
     vector<vector<int>> heights2 = {{1, 2, 3}, {3, 8, 4}, {5, 3, 5}};
     assert(sol.minimumEffortPath(heights2) == 1);
-}
-
-int main() {
-    test_solution(); // Comment this out to run with custom inputs
-    return 0;
 }
