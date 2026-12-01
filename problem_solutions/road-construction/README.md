@@ -12,6 +12,18 @@ There are $n$ cities and initially no roads. A total of $m$ roads are built one 
 1. The total number of connected components.
 2. The size of the largest connected component.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. You do not need to construct an adjacency list or run BFS/DFS on every query. DSU maintains dynamic connectivity in near-constant time.
+2. Maintain `parent[i]` for path compression and `size[i]` for union by size.
+3. Track two global variables: `total_components` (initialized to $n$) and `max_size` (initialized to 1).
+4. When `union(a, b)` successfully joins two distinct sets, decrement `total_components` by 1 and update `max_size`.
+
+</details>
+
 ## Intuition: Disjoint Set Union with Metadata Tracking
 
 This problem is the foundational template for Disjoint Set Union (DSU / Union-Find).
@@ -28,18 +40,6 @@ When a road connects city $a$ and city $b$:
    - `component_size[root_a] += component_size[root_b]`
    - `total_components -= 1`
    - `max_component_size = max(max_component_size, component_size[root_a])`
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. You do not need to construct an adjacency list or run BFS/DFS on every query. DSU maintains dynamic connectivity in near-constant time.
-2. Maintain `parent[i]` for path compression and `size[i]` for union by size.
-3. Track two global variables: `total_components` (initialized to $n$) and `max_size` (initialized to 1).
-4. When `union(a, b)` successfully joins two distinct sets, decrement `total_components` by 1 and update `max_size`.
-
-</details>
 
 ## Solutions
 

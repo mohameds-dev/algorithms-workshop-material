@@ -12,6 +12,19 @@ An undirected graph of $n$ nodes is given, with edge weights in `edgeList`. You 
 
 Return a boolean array of answers corresponding to each query.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Answering each query independently with BFS/DFS would take $O(Q \cdot (V + E))$ time, which TLEs for $10^5$ queries.
+2. DSU is great at answering reachability queries dynamically as edges are added.
+3. Can you reorder the queries so that edges are only ever added and never removed?
+4. Sort both the edges by weight and the queries by limit.
+5. Remember to restore the answers back to their original query indices before returning.
+
+</details>
+
 ## Intuition: Offline Query Processing with Monotonic DSU
 
 Standard DSU supports adding edges, but does not support removing edges efficiently (rollbacks are expensive).
@@ -43,19 +56,6 @@ Notice the key insight:
 ### 2. Proof by Induction on Query Limit
 - **Base Case:** Before query 1, all edges with weight $< L_1$ are unioned. By DSU properties, `find(u) == find(v)` if and only if $u$ and $v$ are connected in $G_{L_1}$.
 - **Inductive Step:** Assuming DSU matches $G_{L_k}$, for query $k + 1$ with $L_{k+1} \ge L_k$, we only insert edges with $L_k \le weight < L_{k+1}$. Because edges are sorted, all valid edges are present and no invalid edge ($\ge L_{k+1}$) is added. Thus, DSU matches $G_{L_{k+1}}$.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Answering each query independently with BFS/DFS would take $O(Q \cdot (V + E))$ time, which TLEs for $10^5$ queries.
-2. DSU is great at answering reachability queries dynamically as edges are added.
-3. Can you reorder the queries so that edges are only ever added and never removed?
-4. Sort both the edges by weight and the queries by limit.
-5. Remember to restore the answers back to their original query indices before returning.
-
-</details>
 
 ## Solutions
 

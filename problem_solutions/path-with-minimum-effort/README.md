@@ -4,7 +4,7 @@ LeetCode 1631: https://leetcode.com/problems/path-with-minimum-effort/
 
 - Difficulty: Medium
 - Topics: Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap, Matrix
-- Discussed: [Week 13, Day 2](../../weekly_material/week13_day2__dijkstra.md)
+- Discussed: [Week 14, Day 1](../../weekly_material/week14_day1__network_delay_time.md)
 
 ## Summary
 
@@ -13,6 +13,18 @@ You are a hiker preparing for an upcoming hike. You are given `heights`, a 2D ar
 A route's **effort** is the maximum absolute difference in heights between two consecutive cells of the route.
 
 Return the minimum effort required to travel from the top-left cell `(0, 0)` to the bottom-right cell `(rows - 1, columns - 1)`.
+
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Treat the 2D grid as a graph where each cell is a vertex, and adjacent orthogonal cells share an edge of weight $|height[r_1][c_1] - height[r_2][c_2]|$.
+2. Instead of summing edge weights, track the maximum edge weight on the path.
+3. Use a priority queue storing `(effort, row, col)` starting from `(0, 0, 0)`.
+4. As soon as you pop the target cell `(rows - 1, cols - 1)`, return the popped effort immediately.
+
+</details>
 
 ## Intuition: Minimax Shortest Path via Modified Dijkstra
 
@@ -29,18 +41,6 @@ Does Dijkstra still work?
 2. Subpaths of optimal paths maintain the greedy ordering.
 
 Because taking another step can only maintain or increase the maximum difference seen so far, the non-negative property holds, and a min-heap guarantees that cell $(r, c)$ is settled as soon as it is popped.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Treat the 2D grid as a graph where each cell is a vertex, and adjacent orthogonal cells share an edge of weight $|height[r_1][c_1] - height[r_2][c_2]|$.
-2. Instead of summing edge weights, track the maximum edge weight on the path.
-3. Use a priority queue storing `(effort, row, col)` starting from `(0, 0, 0)`.
-4. As soon as you pop the target cell `(rows - 1, cols - 1)`, return the popped effort immediately.
-
-</details>
 
 ## Solutions
 

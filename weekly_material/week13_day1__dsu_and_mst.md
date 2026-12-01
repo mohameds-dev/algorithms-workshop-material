@@ -225,6 +225,32 @@ Return a boolean array of answers corresponding to each query.
 
 [LeetCode 1697: Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/)
 
+### Starter Code (LeetCode 1697)
+
+```python
+class Solution:
+    def distanceLimitedPathsExist(
+        self, n: int, edgeList: list[list[int]], queries: list[list[int]]
+    ) -> list[bool]:
+        # Step 1: Sort edges by weight ascending
+        # Step 2: Index queries and sort by limit ascending
+        # Step 3: Advance edge pointer and union edges with weight < limit
+        # Step 4: Record find(p) == find(q) into answer at original query index
+        pass
+```
+
+### Hints
+
+<details>
+<summary>Hints</summary>
+
+1. You do not need to answer queries in the order they are provided.
+2. If you sort queries by limit, edges with weight $< limit$ only need to be added once across the entire algorithm.
+3. Keep track of each query's original index so you can reconstruct the final boolean answer array in the correct order.
+4. An edge with weight equal to limit cannot be used (the problem requires strictly less than).
+
+</details>
+
 ### The Offline Query Pattern
 
 Standard DSU only supports adding edges, not removing them. If queries arrive with limits out of order, we would need rollbacks or path searches ($O(Q \cdot (V + E))$), which times out.
@@ -273,32 +299,6 @@ flowchart LR
   - Because edges are sorted, no edge with $weight \ge L_{k+1}$ has been inserted.
   - Therefore, `find(u) == find(v)` correctly answers query $k + 1$.
 - **Conclusion:** By induction, every query is answered correctly in a single forward pass without rolling back DSU operations.
-
-</details>
-
-### Starter Code (LeetCode 1697)
-
-```python
-class Solution:
-    def distanceLimitedPathsExist(
-        self, n: int, edgeList: list[list[int]], queries: list[list[int]]
-    ) -> list[bool]:
-        # Step 1: Sort edges by weight ascending
-        # Step 2: Index queries and sort by limit ascending
-        # Step 3: Advance edge pointer and union edges with weight < limit
-        # Step 4: Record find(p) == find(q) into answer at original query index
-        pass
-```
-
-### Hints
-
-<details>
-<summary>Hints</summary>
-
-1. You do not need to answer queries in the order they are provided.
-2. If you sort queries by limit, edges with weight $< limit$ only need to be added once across the entire algorithm.
-3. Keep track of each query's original index so you can reconstruct the final boolean answer array in the correct order.
-4. An edge with weight equal to limit cannot be used (the problem requires strictly less than).
 
 </details>
 
@@ -436,6 +436,40 @@ There are $n$ cities and $m$ roads between them. Each road has an associated rep
 
 [CSES 1675: Road Reparation](https://cses.fi/problemset/task/1675)
 
+### Starter Code (CSES 1675)
+
+```python
+import sys
+
+
+def main():
+    input = sys.stdin.readline  # to avoid TLE on CSES
+    n, m = map(int, input().split())
+
+    # Step 1: Read and sort all m edges by cost ascending
+    # Step 2: Use DSU to greedily include non-cycle edges
+    # Step 3: Accumulate total_cost and count edges_added
+    # Step 4: If edges_added == n - 1, print total_cost; otherwise print IMPOSSIBLE
+    pass
+
+
+if __name__ == "__main__":
+    main()
+```
+
+### Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Sort all edges ascending by repair cost.
+2. Initialize a DSU with $n$ elements, `edges_added = 0`, and `total_cost = 0`.
+3. Loop through sorted edges: if `union(u, v)` succeeds, add the cost to `total_cost` and increment `edges_added`.
+4. Stop early once `edges_added == n - 1`.
+5. Edge costs can exceed $2^{31} - 1$. In C++, use `long long` for the total cost to avoid integer overflow.
+
+</details>
+
 ### Proof of Correctness: Kruskal's Algorithm (Induction and Contradiction)
 
 <details>
@@ -474,40 +508,6 @@ There are $n$ cities and $m$ roads between them. Each road has an associated rep
   - The algorithm stops when $n - 1$ edges have been accepted. Because no cycles were ever created, the result is a connected acyclic graph on $n$ vertices with $n - 1$ edges.
   - By induction, this spanning tree is an optimal Minimum Spanning Tree.
   - If fewer than $n - 1$ edges are accepted after checking all $m$ edges, the graph is disconnected, and the algorithm correctly outputs `IMPOSSIBLE`.
-
-</details>
-
-### Starter Code (CSES 1675)
-
-```python
-import sys
-
-
-def main():
-    input = sys.stdin.readline  # to avoid TLE on CSES
-    n, m = map(int, input().split())
-
-    # Step 1: Read and sort all m edges by cost ascending
-    # Step 2: Use DSU to greedily include non-cycle edges
-    # Step 3: Accumulate total_cost and count edges_added
-    # Step 4: If edges_added == n - 1, print total_cost; otherwise print IMPOSSIBLE
-    pass
-
-
-if __name__ == "__main__":
-    main()
-```
-
-### Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Sort all edges ascending by repair cost.
-2. Initialize a DSU with $n$ elements, `edges_added = 0`, and `total_cost = 0`.
-3. Loop through sorted edges: if `union(u, v)` succeeds, add the cost to `total_cost` and increment `edges_added`.
-4. Stop early once `edges_added == n - 1`.
-5. Edge costs can exceed $2^{31} - 1$. In C++, use `long long` for the total cost to avoid integer overflow.
 
 </details>
 
@@ -579,6 +579,47 @@ Return the minimum cost to make all points connected.
 
 [LeetCode 1584: Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/)
 
+### Starter Code (LeetCode 1584)
+
+```python
+class Solution:
+    def minCostConnectPoints(self, points: list[list[int]]) -> int:
+        n = len(points)
+        # Step 1: Initialize min_dist array to infinity, min_dist[0] = 0
+        # Step 2: In each step, pick unvisited node u with minimum min_dist
+        # Step 3: Mark u visited and accumulate min_dist[u]
+        # Step 4: Relax distances min_dist[v] = min(min_dist[v], manhattan(u, v))
+        pass
+```
+
+### Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Manhattan distance between $(x_1, y_1)$ and $(x_2, y_2)$ is $|x_1 - x_2| + |y_1 - y_2|$.
+2. This is an unrooted MST on a complete graph with $n$ vertices.
+3. Because $E \approx V^2 / 2$, Kruskal's algorithm spends unnecessary overhead generating and sorting an explicit edge list.
+4. Prim's algorithm tracks distance from each vertex to the growing tree. You do not need a priority queue: an array search over $n$ elements takes $O(n)$ time per step.
+
+</details>
+
+### Why Dense Prim's Beats Kruskal's Here
+
+Every point can connect to every other point, forming an implicit complete graph:
+- $V \le 1000$ points.
+- $E = \frac{V(V - 1)}{2} \approx 5 \cdot 10^5$ edges.
+
+If we use Kruskal's algorithm:
+- We must materialize all $500{,}000$ edges in memory ($O(V^2)$ space).
+- We must sort $500{,}000$ edges, taking $O(V^2 \log V)$ operations.
+
+If we use **Dense Prim's** (without a heap):
+- Maintain an array `min_dist[v]` of size $V = 1000$ recording the minimum distance to the current tree.
+- In each of $V$ steps, find the unvisited node with minimum distance ($O(V)$ scan) and update all neighbor distances ($O(V)$ scan).
+- Total time is strictly $O(V^2)$ operations ($10^6$ operations, runs in $< 50$ ms).
+- Auxiliary space is strictly $O(V)$ (no edges stored in memory).
+
 ### Proof of Correctness: Prim's Algorithm via Cut Property (Induction)
 
 <details>
@@ -602,47 +643,6 @@ Return the minimum cost to make all points connected.
 - **Termination:**
   - After $V - 1$ steps, all $V$ vertices belong to $S$. The resulting tree contains $V - 1$ edges, connects all vertices, and is acyclic.
   - By induction, it is a valid Minimum Spanning Tree.
-
-</details>
-
-### Why Dense Prim's Beats Kruskal's Here
-
-Every point can connect to every other point, forming an implicit complete graph:
-- $V \le 1000$ points.
-- $E = \frac{V(V - 1)}{2} \approx 5 \cdot 10^5$ edges.
-
-If we use Kruskal's algorithm:
-- We must materialize all $500{,}000$ edges in memory ($O(V^2)$ space).
-- We must sort $500{,}000$ edges, taking $O(V^2 \log V)$ operations.
-
-If we use **Dense Prim's** (without a heap):
-- Maintain an array `min_dist[v]` of size $V = 1000$ recording the minimum distance to the current tree.
-- In each of $V$ steps, find the unvisited node with minimum distance ($O(V)$ scan) and update all neighbor distances ($O(V)$ scan).
-- Total time is strictly $O(V^2)$ operations ($10^6$ operations, runs in $< 50$ ms).
-- Auxiliary space is strictly $O(V)$ (no edges stored in memory).
-
-### Starter Code (LeetCode 1584)
-
-```python
-class Solution:
-    def minCostConnectPoints(self, points: list[list[int]]) -> int:
-        n = len(points)
-        # Step 1: Initialize min_dist array to infinity, min_dist[0] = 0
-        # Step 2: In each step, pick unvisited node u with minimum min_dist
-        # Step 3: Mark u visited and accumulate min_dist[u]
-        # Step 4: Relax distances min_dist[v] = min(min_dist[v], manhattan(u, v))
-        pass
-```
-
-### Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Manhattan distance between $(x_1, y_1)$ and $(x_2, y_2)$ is $|x_1 - x_2| + |y_1 - y_2|$.
-2. This is an unrooted MST on a complete graph with $n$ vertices.
-3. Because $E \approx V^2 / 2$, Kruskal's algorithm spends unnecessary overhead generating and sorting an explicit edge list.
-4. Prim's algorithm tracks distance from each vertex to the growing tree. You do not need a priority queue: an array search over $n$ elements takes $O(n)$ time per step.
 
 </details>
 

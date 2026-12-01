@@ -14,6 +14,20 @@ You are given $n$ courses and a list of dependencies. Each dependency specifies 
 - In CSES 1679: A pair $(a, b)$ means course $a$ must be completed before course $b$ ($a \to b$). Output any valid completion order of courses (1 to $n$), or `IMPOSSIBLE` if no valid order exists.
 - In LeetCode 210: A pair `[a, b]` means course $b$ must be taken before course $a$ ($b \to a$). Return any valid ordering of courses (0 to $n - 1$), or an empty array `[]` if impossible.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. What kind of course can you take first? A course that has zero prerequisites!
+2. Once you complete a course, what changes for the courses that depended on it? Their number of unfinished prerequisites drops by 1.
+3. Track an array `in_degree` where `in_degree[i]` is the number of prerequisites remaining for course `i`.
+4. Put all courses with `in_degree == 0` into a queue.
+5. Pop from the queue, append to your answer, and decrement the `in_degree` of all dependent courses. If any dependent course reaches `in_degree == 0`, push it to the queue.
+6. If the output length is less than $n$, a circular prerequisite loop exists.
+
+</details>
+
 ## What is a Topological Sort?
 
 A topological sort of a directed graph is a linear ordering of its vertices such that for every directed edge $u \to v$, vertex $u$ appears before vertex $v$ in the ordering.
@@ -78,20 +92,6 @@ We formalize the inductive argument on the number of vertices $n$:
 
 ### 4. Cycle Detection
 If the queue becomes empty while fewer than $n$ vertices have been added to the order, all remaining vertices must have in-degree $\ge 1$. As proven in step 1, a graph where every vertex has in-degree $\ge 1$ contains a cycle, meaning no valid topological sort exists.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. What kind of course can you take first? A course that has zero prerequisites!
-2. Once you complete a course, what changes for the courses that depended on it? Their number of unfinished prerequisites drops by 1.
-3. Track an array `in_degree` where `in_degree[i]` is the number of prerequisites remaining for course `i`.
-4. Put all courses with `in_degree == 0` into a queue.
-5. Pop from the queue, append to your answer, and decrement the `in_degree` of all dependent courses. If any dependent course reaches `in_degree == 0`, push it to the queue.
-6. If the output length is less than $n$, a circular prerequisite loop exists.
-
-</details>
 
 ## Visual Examples and Test Cases
 

@@ -12,15 +12,6 @@ Given an `m x n` 2D binary grid `grid` which represents a map of `'1'`s (land) a
 
 An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are completely surrounded by water.
 
-## Analogy: Counting Ink Blotches
-
-Imagine looking at a grid of paper where ink drops have soaked into patches of paper. Each continuous blotch of ink that touches horizontally or vertically forms a single stain (an island). 
-
-When you scan the paper from top to bottom, left to right, every time you discover an uncolored ink spot:
-1. You say: "Aha, here is a brand-new island!" (increment your island counter).
-2. You take a highlighter and trace every connected drop of ink in that entire blotch until the whole island is highlighted (visited).
-3. You resume scanning. Any highlighted drop you encounter later is skipped because it belongs to an island you already counted.
-
 ## Hints
 
 <details>
@@ -32,6 +23,15 @@ When you scan the paper from top to bottom, left to right, every time you discov
 4. From that cell, launch a traversal (DFS or BFS) to visit all reachable connected land cells, marking them visited so they are not counted again.
 
 </details>
+
+## Analogy: Counting Ink Blotches
+
+Imagine looking at a grid of paper where ink drops have soaked into patches of paper. Each continuous blotch of ink that touches horizontally or vertically forms a single stain (an island). 
+
+When you scan the paper from top to bottom, left to right, every time you discover an uncolored ink spot:
+1. You say: "Aha, here is a brand-new island!" (increment your island counter).
+2. You take a highlighter and trace every connected drop of ink in that entire blotch until the whole island is highlighted (visited).
+3. You resume scanning. Any highlighted drop you encounter later is skipped because it belongs to an island you already counted.
 
 ## Solution
 

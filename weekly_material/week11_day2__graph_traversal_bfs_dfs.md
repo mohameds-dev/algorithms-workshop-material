@@ -226,16 +226,6 @@ Given an `m x n` 2D binary grid `grid` representing a map of `'1'`s (land) and `
 
 [LeetCode 200: Number of Islands](https://leetcode.com/problems/number-of-islands/)
 
-### Analogy: Counting Ink Blotches
-
-Imagine looking at a grid sheet of paper with accidental ink drops. Whenever neighboring squares soak up ink together, they form a single continuous stain (an island).
-
-To count how many stains there are:
-1. Scan the sheet square by square (row by row, column by column).
-2. The moment your eyes hit an uncolored ink mark, say: *"Found one new island!"* and increment your counter.
-3. Immediately pick up a highlighter (launch DFS) and color every connected square of that entire stain until no connected ink remains uncolored (mark visited).
-4. Keep scanning. Any previously highlighted square is ignored because you already counted its parent stain.
-
 ### Starter Code
 
 ```python
@@ -256,6 +246,16 @@ class Solution:
 4. Launch DFS from `(i, j)` to explore and mark all reachable land cells as visited before continuing the scan.
 
 </details>
+
+### Analogy: Counting Ink Blotches
+
+Imagine looking at a grid sheet of paper with accidental ink drops. Whenever neighboring squares soak up ink together, they form a single continuous stain (an island).
+
+To count how many stains there are:
+1. Scan the sheet square by square (row by row, column by column).
+2. The moment your eyes hit an uncolored ink mark, say: *"Found one new island!"* and increment your counter.
+3. Immediately pick up a highlighter (launch DFS) and color every connected square of that entire stain until no connected ink remains uncolored (mark visited).
+4. Keep scanning. Any previously highlighted square is ignored because you already counted its parent stain.
 
 ### Solution Idea
 
@@ -290,6 +290,27 @@ Given an `m x n` binary matrix `grid`, return the maximum area of an island. If 
 
 [LeetCode 695: Max Area of Island](https://leetcode.com/problems/max-area-of-island/)
 
+### Starter Code
+
+```python
+class Solution:
+    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
+        # Your code here
+        pass
+```
+
+### Hints
+
+<details>
+<summary>Hints</summary>
+
+1. This uses the exact same DFS connected component engine as Number of Islands.
+2. Instead of returning nothing from DFS, what should each call return?
+3. A cell contributes 1 (itself) plus whatever area is reachable through its unvisited land neighbors.
+4. Mark the cell visited before recursing into neighbors to avoid infinite cycles.
+
+</details>
+
 ### Analogy: Measuring Land Parcels
 
 In Number of Islands, your job was simply to count how many distinct farms existed. 
@@ -313,27 +334,6 @@ Notice how almost every line of code is identical to [Number of Islands](#3-prob
     return 1 + sum(dfs(ni, nj) for ni, nj in nbrs if valid)
     ```
     The current cell contributes `1`, plus the area returned by each valid neighbor branch. The outer loop tracks `max_area = max(max_area, area)`.
-
-### Starter Code
-
-```python
-class Solution:
-    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
-        # Your code here
-        pass
-```
-
-### Hints
-
-<details>
-<summary>Hints</summary>
-
-1. This uses the exact same DFS connected component engine as Number of Islands.
-2. Instead of returning nothing from DFS, what should each call return?
-3. A cell contributes 1 (itself) plus whatever area is reachable through its unvisited land neighbors.
-4. Mark the cell visited before recursing into neighbors to avoid infinite cycles.
-
-</details>
 
 ### Solution Idea
 
@@ -375,22 +375,6 @@ Every minute, any fresh orange 4-directionally adjacent to a rotten orange turns
 
 [LeetCode 994: Rotting Oranges](https://leetcode.com/problems/rotting-oranges/)
 
-### Why DFS Fails Here: The Need for BFS
-
-In the island problems, we only needed to know which cells were connected together. DFS worked because traversal order did not matter; any order visits all nodes in the component.
-
-In Rotting Oranges, **time is uniform across all outbreak centers**. 
-- If you used DFS, it would chase one rot path deep across the grid, recording artificially inflated minutes (minute 1, minute 2, minute 3...) along a single line, while ignoring that other rotten oranges across the grid were rotting their neighbors at minute 1 as well!
-- We need a traversal that expands in concentric circles simultaneously: **Multi-Source Breadth-First Search (BFS)**.
-
-### Analogy: Simultaneous Multi-Point Wildfire Outbreak
-
-Imagine a dry forest where lightning strikes five different trees simultaneously at $t = 0$.
-
-At minute 1, all five burning trees ignite all of their immediate neighbors at the exact same time. At minute 2, that entire outer perimeter expands outward together in a wave. 
-
-By pushing all initially rotten oranges into our queue at minute 0, BFS simulates physical time step by step. When the queue runs empty, the time recorded at the very last infected tree is our answer. If an unburned tree sits isolated across a clearing, it never catches fire, so we return `-1`.
-
 ### Starter Code
 
 ```python
@@ -412,6 +396,22 @@ class Solution:
 5. After BFS finishes, check if any fresh orange still has an infinite rot time. If so, return `-1`. Otherwise, return the maximum rot time observed.
 
 </details>
+
+### Why DFS Fails Here: The Need for BFS
+
+In the island problems, we only needed to know which cells were connected together. DFS worked because traversal order did not matter; any order visits all nodes in the component.
+
+In Rotting Oranges, **time is uniform across all outbreak centers**. 
+- If you used DFS, it would chase one rot path deep across the grid, recording artificially inflated minutes (minute 1, minute 2, minute 3...) along a single line, while ignoring that other rotten oranges across the grid were rotting their neighbors at minute 1 as well!
+- We need a traversal that expands in concentric circles simultaneously: **Multi-Source Breadth-First Search (BFS)**.
+
+### Analogy: Simultaneous Multi-Point Wildfire Outbreak
+
+Imagine a dry forest where lightning strikes five different trees simultaneously at $t = 0$.
+
+At minute 1, all five burning trees ignite all of their immediate neighbors at the exact same time. At minute 2, that entire outer perimeter expands outward together in a wave. 
+
+By pushing all initially rotten oranges into our queue at minute 0, BFS simulates physical time step by step. When the queue runs empty, the time recorded at the very last infected tree is our answer. If an unburned tree sits isolated across a clearing, it never catches fire, so we return `-1`.
 
 ### Solution Idea
 

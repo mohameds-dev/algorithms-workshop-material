@@ -10,6 +10,18 @@ CSES 1131: https://cses.fi/problemset/task/1131
 
 You are given a tree consisting of $n$ nodes. The diameter of a tree is the maximum distance between two nodes (measured in number of edges). Count and return the diameter of the tree.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. A tree is connected and acyclic. Between any two nodes, there is exactly one simple path.
+2. If you know one endpoint of the diameter, running BFS/DFS from it immediately finds the other endpoint and the diameter length.
+3. How can you find one endpoint of the diameter in $O(n)$ time starting from nowhere?
+4. Run BFS from node 1. The farthest node reached is guaranteed to be one endpoint of some diameter.
+
+</details>
+
 ## The Two-Pass Traversal Algorithm
 
 1. Pick any arbitrary node $a$ in the tree.
@@ -85,18 +97,6 @@ Running the second search from $x$ will find a node $y$ at maximum distance from
 
 > [!NOTE]
 > Common Exam Pitfall: Do not claim that $x$ must equal $s$. $x$ can be a completely different node (for example, in a symmetric 3-arm star graph where three leaves are each at distance 5 from the center). The proof shows distance equality $d(t, x) = D$, not node identity $x = s$.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. A tree is connected and acyclic. Between any two nodes, there is exactly one simple path.
-2. If you know one endpoint of the diameter, running BFS/DFS from it immediately finds the other endpoint and the diameter length.
-3. How can you find one endpoint of the diameter in $O(n)$ time starting from nowhere?
-4. Run BFS from node 1. The farthest node reached is guaranteed to be one endpoint of some diameter.
-
-</details>
 
 ## Visual Examples and Test Cases
 

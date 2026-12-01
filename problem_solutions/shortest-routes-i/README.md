@@ -10,6 +10,18 @@ CSES 1671: https://cses.fi/problemset/task/1671
 
 There are $n$ cities and $m$ flight connections. Your task is to determine the length of the shortest route from city 1 (Syrjälä) to every city $1, 2, \dots, n$.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Edge weights are positive, which means Dijkstra's algorithm is applicable.
+2. In C++, distances can sum to $> 2 \cdot 10^{14}$. Use 64-bit integers (`long long`) to avoid integer overflow.
+3. Multiple edges can connect the same pair of cities. Dijkstra handles this naturally by relaxing the cheapest edge first.
+4. Always skip stale heap entries: `if (d > dist[u]) continue;`.
+
+</details>
+
 ## Intuition: Single-Source Shortest Path via Dijkstra's Algorithm
 
 All edge weights are strictly positive ($c \ge 1$), making Dijkstra's algorithm with a min-heap the optimal approach:
@@ -53,18 +65,6 @@ flowchart LR
      $$\text{cost of detour} = dist[v] + \text{extra edges} \ge 7 + 0 \ge 4$$
   3. The detour is guaranteed to cost $\ge dist[u]$, and never a smaller cost.
 - Therefore, $dist[u]$ is finalized and optimal the moment $u$ is popped.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Edge weights are positive, which means Dijkstra's algorithm is applicable.
-2. In C++, distances can sum to $> 2 \cdot 10^{14}$. Use 64-bit integers (`long long`) to avoid integer overflow.
-3. Multiple edges can connect the same pair of cities. Dijkstra handles this naturally by relaxing the cheapest edge first.
-4. Always skip stale heap entries: `if (d > dist[u]) continue;`.
-
-</details>
 
 ## Solutions
 

@@ -17,14 +17,6 @@ Every minute, any fresh orange that is 4-directionally adjacent to a rotten oran
 
 Return the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return `-1`.
 
-## Analogy: Multi-Point Wildfire Outbreak
-
-Imagine a dry forest grid where fresh trees are ready to burn, and lightning has simultaneously struck several trees in different locations at time $t = 0$.
-
-- If you simulated fire spreading using DFS, you would follow one spark deep down a narrow path for miles, pretending minutes pass linearly, while ignoring that all the other lightning fires were spreading simultaneously!
-- BFS (Breadth-First Search) models physical time properly: every burning tree spreads fire to all of its immediate neighbors in minute 1. In minute 2, that entire outer perimeter ignites the next ring, rippling outward in concentric waves.
-- By seeding your queue with **all** initial outbreak points at time 0 (Multi-Source BFS), the clock ticks forward evenly for the entire forest. The total time taken is the time the very last fresh tree catches fire. If any fresh tree is isolated across an empty clearing, it never burns, and we return `-1`.
-
 ## Hints
 
 <details>
@@ -37,6 +29,14 @@ Imagine a dry forest grid where fresh trees are ready to burn, and lightning has
 5. After the queue empties, inspect all originally fresh oranges. If any remain unreached (distance still infinity), return `-1`. Otherwise, return the maximum time recorded.
 
 </details>
+
+## Analogy: Multi-Point Wildfire Outbreak
+
+Imagine a dry forest grid where fresh trees are ready to burn, and lightning has simultaneously struck several trees in different locations at time $t = 0$.
+
+- If you simulated fire spreading using DFS, you would follow one spark deep down a narrow path for miles, pretending minutes pass linearly, while ignoring that all the other lightning fires were spreading simultaneously!
+- BFS (Breadth-First Search) models physical time properly: every burning tree spreads fire to all of its immediate neighbors in minute 1. In minute 2, that entire outer perimeter ignites the next ring, rippling outward in concentric waves.
+- By seeding your queue with **all** initial outbreak points at time 0 (Multi-Source BFS), the clock ticks forward evenly for the entire forest. The total time taken is the time the very last fresh tree catches fire. If any fresh tree is isolated across an empty clearing, it never burns, and we return `-1`.
 
 ## Solution
 

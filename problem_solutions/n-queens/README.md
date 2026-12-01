@@ -13,18 +13,6 @@ such that no two queens attack each other. No two queens may share the same row,
 diagonal. Return each distinct board configuration, where `'Q'` indicates a queen and `'.'`
 indicates an empty square.
 
-## Pedagogical Progression
-
-This problem is presented in three iterative steps:
-
-1. [`verbose_inefficient_solution.py`](verbose_inefficient_solution.py): intuitive baseline testing
-   rows, columns, and all four diagonal directions via ray-casting.
-2. [`fair_solution.py`](fair_solution.py): honors the row-by-row recursion invariant (dropping
-   redundant row checks and downward diagonal checks) and uses `col_reserved` for $O(1)$ column checks.
-3. [`solution.py`](solution.py) / [`solution.cpp`](solution.cpp): optimal solution replacing
-   diagonal ray-casting with $O(1)$ mathematical index lookups (`main_diagonal_reserved` and
-   `anti_diagonal_reserved`).
-
 ## Hints
 
 1. Since no two queens can share the same row, every row `0` to `n - 1` must contain exactly one
@@ -39,6 +27,18 @@ This problem is presented in three iterative steps:
      `r - c + n - 1`.
    - Anti-diagonals (`/`): squares `(r, c)` have constant `r + c`, ranging from `0` to `2n - 2`,
      indexing into an array `anti_diagonal_reserved` of size `2n - 1`.
+
+## Pedagogical Progression
+
+This problem is presented in three iterative steps:
+
+1. [`verbose_inefficient_solution.py`](verbose_inefficient_solution.py): intuitive baseline testing
+   rows, columns, and all four diagonal directions via ray-casting.
+2. [`fair_solution.py`](fair_solution.py): honors the row-by-row recursion invariant (dropping
+   redundant row checks and downward diagonal checks) and uses `col_reserved` for $O(1)$ column checks.
+3. [`solution.py`](solution.py) / [`solution.cpp`](solution.cpp): optimal solution replacing
+   diagonal ray-casting with $O(1)$ mathematical index lookups (`main_diagonal_reserved` and
+   `anti_diagonal_reserved`).
 
 ## Solution
 

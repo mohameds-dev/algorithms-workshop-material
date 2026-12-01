@@ -10,6 +10,19 @@ CSES 1675: https://cses.fi/problemset/task/1675
 
 There are $n$ cities and $m$ roads between them. Each road has an associated repair cost. Determine the minimum total cost to repair a subset of roads such that all cities are mutually reachable. If it is impossible to connect all cities, print `IMPOSSIBLE`.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Sort all roads ascending by cost.
+2. Use DSU to keep track of connected components.
+3. Keep a counter of how many edges you have accepted into the spanning tree.
+4. Stop early once you have accepted $n - 1$ edges.
+5. Watch out for integer overflow: edge costs can sum to $> 2 \cdot 10^{14}$, requiring a 64-bit integer (`long long` in C++).
+
+</details>
+
 ## Intuition: Kruskal's Algorithm via Greedy Edge Choice
 
 This is the canonical Minimum Spanning Tree (MST) problem:
@@ -41,19 +54,6 @@ This is the canonical Minimum Spanning Tree (MST) problem:
 - **Base Case:** 0 edges accepted is trivially a subset of an MST.
 - **Inductive Step:** Suppose accepted set $T_k$ is a subset of an MST. The next cheapest edge $e = (u, v)$ connecting distinct components crosses the cut $(C_u, V - C_u)$, where $C_u$ is the component containing $u$. Because all cheaper edges have already been processed, $e$ is the minimum-weight crossing edge for this cut. By the Cut Property, $T_k \cup \{e\}$ is a subset of an MST.
 - **Cycle Discard:** If $find(u) == find(v)$, adding $(u, v)$ would create a cycle where $(u, v)$ is the heaviest edge. By the Cycle Property, it cannot be in an MST and is safely discarded.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Sort all roads ascending by cost.
-2. Use DSU to keep track of connected components.
-3. Keep a counter of how many edges you have accepted into the spanning tree.
-4. Stop early once you have accepted $n - 1$ edges.
-5. Watch out for integer overflow: edge costs can sum to $> 2 \cdot 10^{14}$, requiring a 64-bit integer (`long long` in C++).
-
-</details>
 
 ## Solutions
 

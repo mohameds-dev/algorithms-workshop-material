@@ -4,13 +4,25 @@ LeetCode 743: https://leetcode.com/problems/network-delay-time/
 
 - Difficulty: Medium
 - Topics: Graph, Shortest Path, Dijkstra's Algorithm, Priority Queue, Heap
-- Discussed: [Week 13, Day 2](../../weekly_material/week13_day2__dijkstra.md)
+- Discussed: [Week 14, Day 1](../../weekly_material/week14_day1__network_delay_time.md)
 
 ## Summary
 
 You are given a network of $n$ nodes labeled from $1$ to $n$. You are also given `times`, a list of directed edges `times[i] = [ui, vi, wi]`, where $w_i$ is the time it takes for a signal to travel from $u_i$ to $v_i$.
 
 We send a signal from a given node $k$. Return the minimum time it takes for all $n$ nodes to receive the signal. If it is impossible for all $n$ nodes to receive the signal, return `-1`.
+
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Signals travel simultaneously outward from node $k$. The time a node receives the signal is its shortest path distance from $k$.
+2. Run Dijkstra's algorithm starting from source $k$.
+3. Check the maximum value in your `dist` array from index $1$ to $n$.
+4. If the maximum is $\infty$, at least one node was unreachable; return `-1`. Otherwise, return the maximum.
+
+</details>
 
 ## Intuition
 
@@ -34,18 +46,6 @@ Since all signals travel simultaneously along outgoing edges:
   2. Because we always pop the minimum distance node first and edge weights cannot be negative, no unexplored detour through unvisited nodes can reach an already-popped node with a smaller cost.
   3. Therefore, every popped node has its final shortest distance settled upon extraction.
   4. Taking $\max_{1 \le i \le n} dist[i]$ gives the arrival time at the latest receiving node. If any $dist[i] = \infty$, that node is unreachable from $k$, correctly yielding `-1`.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. Signals travel simultaneously outward from node $k$. The time a node receives the signal is its shortest path distance from $k$.
-2. Run Dijkstra's algorithm starting from source $k$.
-3. Check the maximum value in your `dist` array from index $1$ to $n$.
-4. If the maximum is $\infty$, at least one node was unreachable; return `-1`. Otherwise, return the maximum.
-
-</details>
 
 ## Solutions
 

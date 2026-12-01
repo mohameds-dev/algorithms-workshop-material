@@ -14,6 +14,18 @@ The **area** of an island is the number of cells with a value `1` in the island.
 
 Return the maximum area of an island in `grid`. If there is no island, return `0`.
 
+## Hints
+
+<details>
+<summary>Hints</summary>
+
+1. This is the exact same connected component traversal as Number of Islands.
+2. Instead of merely marking cells visited, how can your recursive function return the count of cells it visits?
+3. The area of an island starting at `(i, j)` is `1` (the current cell) plus the area reachable through each of its 4 orthogonal neighbors.
+4. Keep a running maximum `max_area = max(max_area, dfs(i, j))` across every newly discovered island.
+
+</details>
+
 ## Analogy: Measuring Land Parcels
 
 In [Number of Islands](../number-of-islands/README.md), your task was simply to count the number of separate ink stains on paper.
@@ -30,18 +42,6 @@ Notice how identical the scaffolding is to [Number of Islands](../number-of-isla
 - **The Only Difference:**
   - In Number of Islands, `dfs(i, j)` has return type `void`. The outer loop simply counts how many times DFS is initiated (`islands_counter += 1`).
   - In Max Area of Island, `dfs(i, j)` returns an integer representing the size of the subtree. It returns `1` (for itself) plus the sum of the areas of its unvisited land neighbors (`1 + sum(...)`). The outer loop tracks the maximum returned value.
-
-## Hints
-
-<details>
-<summary>Hints</summary>
-
-1. This is the exact same connected component traversal as Number of Islands.
-2. Instead of merely marking cells visited, how can your recursive function return the count of cells it visits?
-3. The area of an island starting at `(i, j)` is `1` (the current cell) plus the area reachable through each of its 4 orthogonal neighbors.
-4. Keep a running maximum `max_area = max(max_area, dfs(i, j))` across every newly discovered island.
-
-</details>
 
 ## Solution
 
