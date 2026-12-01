@@ -71,7 +71,12 @@ Find the **largest possible integer side length** $s$. (Note: an integer solutio
 ```py
 def gcd(a: int, b: int) -> int:
     # Step 1: Base case when b == 0
-    # Step 2: Recursive step gcd(b, a % b)
+    # Step 2: Recursive step
+
+    # (Alternative) iterative approach: get r and update a, b every iteration - exit on base case condition O(log(max(a, b)))
+
+    # (Naive Alternative) O(max(a, b)) approach to find the greatest divisible i
+
     pass
 
 
@@ -80,9 +85,10 @@ def largest_square_tile(length: int, width: int) -> int:
     pass
 
 
-assert largest_square_tile(12, 8) == 4
-assert largest_square_tile(8, 12) == 4
 assert largest_square_tile(35, 15) == 5
+assert largest_square_tile(12, 8) == 4
+assert largest_square_tile(100, 100) == 100
+assert largest_square_tile(8, 12) == 4
 assert largest_square_tile(89, 17) == 1
 assert largest_square_tile(1680, 640) == 80
 assert largest_square_tile(100, 25) == 25
