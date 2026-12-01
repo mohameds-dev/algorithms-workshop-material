@@ -1,5 +1,8 @@
 #include <cassert>
 
+using namespace std;
+void test_solution();
+
 long long gcd(long long a, long long b) {
     if (b == 0) {
         return a;
@@ -11,6 +14,14 @@ long long largest_square_tile(long long length, long long width) {
     return gcd(length, width);
 }
 
+
+int main() {
+    test_solution();
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     assert(largest_square_tile(12, 8) == 4);
     assert(largest_square_tile(8, 12) == 4);
@@ -23,9 +34,4 @@ void test_solution() {
     assert(largest_square_tile(1, 7) == 1);
     assert(largest_square_tile(1, 1) == 1);
     assert(largest_square_tile(240, 46) == 2);
-}
-
-int main() {
-    test_solution();
-    return 0;
 }

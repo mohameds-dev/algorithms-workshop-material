@@ -8,6 +8,7 @@ Today we start Number Theory with the **Greatest Common Divisor (GCD)** and **Ex
 3. **Problem 2: Potion-Making** ([Codeforces 1525A](https://codeforces.com/problemset/problem/1525/A)) - Reducing an integer ratio to its smallest total bottle count using GCD.
 4. **The Recursive Euclidean Algorithm:** Why $\gcd(a, b) = \gcd(b, a \bmod b)$, rectangle tiling intuition, code, and inductive correctness proof.
 5. **Extended GCD (Table Method):** Answering *"how many $a$ and how many $b$ do we need to get $g$?"* ($ax + by = g$) using the 5-column table (`step index`, `r`, `q`, `x`, `y`).
+6. **Problem 3: Modular Multiplicative Inverse** - Framing `(value * x) mod mod == 1` into Extended GCD terms (`value * x + mod * y = 1`), solving by hand with the 5-column table, and implementing `mod_inverse(value, mod)`.
 
 You can write and test your code without local setup using the [Online IDE Guide](../misc_references/online-ide.md) ([Judge0 IDE](https://ide.judge0.com/)).
 
@@ -392,5 +393,121 @@ Both the iterative table method (`extended_gcd_table`) and the recursive version
 - [Canonical Implementation and Notes](../algorithm_implementation/euclidean-algorithm/README.md)
 - [Python Implementation](../algorithm_implementation/euclidean-algorithm/solution.py)
 - [C++ Implementation](../algorithm_implementation/euclidean-algorithm/solution.cpp)
+
+</details>
+
+---
+
+<details>
+<summary>6. Modular Multiplicative Inverse via Extended GCD</summary>
+
+### Problem Statement
+
+Given an integer `value` and a positive modulus `mod`, find an integer $x \in [0, \text{mod} - 1]$ such that:
+$$(\text{value} \cdot x) \bmod \text{mod} = 1$$
+(written $\text{value} \cdot x \equiv 1 \pmod{\text{mod}}$), or report that no inverse exists (`None` in Python / `-1` in C++).
+
+### Starter Code
+
+```py
+def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
+    # Table method returning (g, x, y) with a*x + b*y = g
+    pass
+
+
+def mod_inverse(value: int, mod: int) -> int | None:
+    # Return x in [0, mod - 1] such that (value * x) % mod == 1, or None
+    pass
+
+
+assert mod_inverse(3, 11) == 4
+assert mod_inverse(7, 26) == 15
+assert mod_inverse(10, 17) == 12
+assert mod_inverse(65536, 32677) == 22443
+assert mod_inverse(6, 9) is None
+print("Looks correct!")
+```
+
+### Hints
+
+<details>
+<summary>Hints</summary>
+
+1. Saying $(\text{value} \cdot x) \bmod \text{mod} = 1$ means $\text{value} \cdot x$ differs from $1$ by a multiple of $\text{mod}$.
+2. Rewrite the congruence as an Extended GCD equation: $\text{value} \cdot x + \text{mod} \cdot y = 1$.
+3. Any linear combination $\text{value} \cdot x + \text{mod} \cdot y$ is divisible by $g = \gcd(\text{value}, \text{mod})$. When can it equal $1$?
+4. Run `extended_gcd(value % mod, mod)` to get `(g, x, y)`. If `g != 1` (or `mod <= 1`), no inverse exists.
+5. Normalize `x` into $[0, \text{mod} - 1]$ using `x % mod` in Python (or `((x % mod) + mod) % mod` in C++).
+
+</details>
+
+### Framing the Problem into Extended GCD
+
+How do we turn "find $x$ such that $\text{value} \cdot x \equiv 1 \pmod{\text{mod}}$" into the Extended GCD problem from Section 5?
+
+1. **Translate the modulo into an integer equation:**
+   $$\text{value} \cdot x \equiv 1 \pmod{\text{mod}} \iff \text{value} \cdot x - 1 = \text{mod} \cdot (-y) \quad \text{for some integer } y$$
+   Move $\text{mod} \cdot (-y)$ to the left side:
+   $$\text{value} \cdot x + \text{mod} \cdot y = 1$$
+2. **Match to Extended GCD ($a \cdot x + b \cdot y = g$):**
+   - Plug in $a = \text{value}$ and $b = \text{mod}$.
+   - Extended GCD finds $(g, x, y)$ such that $\text{value} \cdot x + \text{mod} \cdot y = g = \gcd(\text{value}, \text{mod})$.
+3. **Check existence ($g = 1$):**
+   - Every combination $\text{value} \cdot x + \text{mod} \cdot y$ is a multiple of $g$.
+   - So reaching $1$ is possible **if and only if $g = \gcd(\text{value}, \text{mod}) = 1$** (`value` and `mod` share no common factor $> 1$).
+4. **Normalize $x$ into $[0, \text{mod} - 1]$:**
+   - Extended GCD may return a negative $x$. Since adding multiples of $\text{mod}$ does not change $\text{value} \cdot x \pmod{\text{mod}}$:
+     - Python: `x % mod`
+     - C++: `((x % mod) + mod) % mod`
+
+---
+
+### Solving by Hand (5-Column Table Method)
+
+**Example:** Find the modular inverse of `value = 7` modulo `mod = 26` (solve $7x + 26y = 1$).
+
+| `i` | `r` | `q` | `x` | `y` | Check ($7 x_i + 26 y_i = r_i$) |
+| :-: | :-: | :-: | :-: | :-: | :--- |
+| `0` | `7` | - | `1` | `0` | $7(1) + 26(0) = 7$ |
+| `1` | `26` | - | `0` | `1` | $7(0) + 26(1) = 26$ |
+| `2` | `7` | `0` | `1` | `0` | $7(1) + 26(0) = 7$ |
+| `3` | `5` | `3` | `-3` | `1` | $7(-3) + 26(1) = 5$ |
+| `4` | `2` | `1` | `4` | `-1` | $7(4) + 26(-1) = 2$ |
+| `5` | `1` | `2` | `-11` | `3` | $7(-11) + 26(3) = 1$ |
+| `6` | `0` | `2` | `26` | `-7` | $7(26) + 26(-7) = 0$ |
+
+1. Stop at row `6` ($r_6 = 0$) and read row `5`: $g = 1$, $x = -11$, $y = 3$.
+2. Since $g = 1$, an inverse exists and the raw coefficient of $7$ is $x = -11$.
+3. Normalize into $[0, 25]$: $-11 + 26 = \mathbf{15}$.
+4. Quick check: $7 \times 15 = 105 = 4 \times 26 + 1 \equiv 1 \pmod{26}$.
+
+*(Tip: If you put the larger number `26` in row `0` and `7` in row `1` to skip the `q = 0` swap row, simply read `y`, the coefficient of `7`, instead of `x`. For a larger exam-style trace with `65536` mod `32677`, see [Extended Euclid Guide](../misc_references/leiss-exam2-review.md#7-extended-euclidean-algorithm-modular-multiplicative-inverse).)*
+
+---
+
+### Solving by Programming
+
+1. If `mod <= 1`, return `None` / `-1`.
+2. Reduce `value` into $[0, \text{mod} - 1]$ (`reduced = ((value % mod) + mod) % mod`) so `extended_gcd` always receives non-negative integers.
+3. Run `g, x, y = extended_gcd(reduced, mod)`.
+4. If `g != 1`, return `None` / `-1`.
+5. Return `((x % mod) + mod) % mod` (or `x % mod` in Python).
+
+### Examples and Test Cases
+
+- `mod_inverse(3, 11) == 4` ($3 \times 4 = 12 \equiv 1 \pmod{11}$)
+- `mod_inverse(7, 26) == 15` ($7 \times 15 = 105 \equiv 1 \pmod{26}$)
+- `mod_inverse(6, 9) -> None / -1` ($\gcd(6, 9) = 3 \ne 1$, so no inverse exists)
+
+> [!NOTE]
+> **Real-World Application (RSA Private Key Generation):** In RSA encryption, you pick two primes $p$ and $q$, compute $n = p \cdot q$ and $\phi(n) = (p - 1)(q - 1)$, and choose a public exponent $e$ coprime to $\phi(n)$. The private decryption key $d$ is literally `d = mod_inverse(e, phi_n)` (computed via Extended GCD so that $e \cdot d \equiv 1 \pmod{\phi(n)}$).
+>
+> **Example:** Let $p = 3, q = 11$, so $n = 33$ and $\phi(n) = 2 \times 10 = 20$. Pick public exponent $e = 3$ ($\gcd(3, 20) = 1$). Since $3 \cdot 7 + 20 \cdot (-1) = 1$, `d = mod_inverse(3, 20) == 7`. Encrypting message $m = 2$ gives $c = 2^3 \bmod 33 = 8$, and decrypting with $d = 7$ recovers $8^7 \bmod 33 = 2$.
+
+### Code Links
+
+- [Problem Explanation and Complexity Analysis](../problem_solutions/modular-inverse/README.md)
+- [Python Solution](../problem_solutions/modular-inverse/solution.py)
+- [C++ Solution](../problem_solutions/modular-inverse/solution.cpp)
 
 </details>

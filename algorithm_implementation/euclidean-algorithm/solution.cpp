@@ -2,6 +2,9 @@
 #include <tuple>
 #include <utility>
 
+using namespace std;
+void test_solution();
+
 long long gcd(long long a, long long b) {
     if (b == 0) {
         return a;
@@ -9,7 +12,7 @@ long long gcd(long long a, long long b) {
     return gcd(b, a % b);
 }
 
-std::tuple<long long, long long, long long> extended_gcd(long long a, long long b) {
+tuple<long long, long long, long long> extended_gcd(long long a, long long b) {
     if (b == 0) {
         return {a, 1, 0};
     }
@@ -19,7 +22,7 @@ std::tuple<long long, long long, long long> extended_gcd(long long a, long long 
     return {g, x, y};
 }
 
-std::tuple<long long, long long, long long> extended_gcd_table(long long a, long long b) {
+tuple<long long, long long, long long> extended_gcd_table(long long a, long long b) {
     long long r_prev = a, x_prev = 1, y_prev = 0;
     long long r_curr = b, x_curr = 0, y_curr = 1;
 
@@ -41,6 +44,14 @@ std::tuple<long long, long long, long long> extended_gcd_table(long long a, long
     return {r_prev, x_prev, y_prev};
 }
 
+
+int main() {
+    test_solution();
+    return 0;
+}
+
+
+// testing code
 void test_solution() {
     assert(gcd(12, 8) == 4);
     assert(gcd(8, 12) == 4);
@@ -50,7 +61,7 @@ void test_solution() {
     assert(gcd(5, 0) == 5);
     assert(gcd(100, 100) == 100);
 
-    const std::tuple<long long, long long, long long> cases[] = {
+    const tuple<long long, long long, long long> cases[] = {
         {240, 46, 2},
         {46, 240, 2},
         {65536, 32677, 1},
@@ -70,9 +81,4 @@ void test_solution() {
         assert(g_tab == expected_g);
         assert(a * x_tab + b * y_tab == expected_g);
     }
-}
-
-int main() {
-    test_solution();
-    return 0;
 }
