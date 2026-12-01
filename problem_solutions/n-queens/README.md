@@ -20,8 +20,8 @@ indicates an empty square.
 2. For row `row`, choose a column `col` that does not conflict with any queen placed in rows `0` to
    `row - 1`. Because column indices must also be distinct, this is a permutation of
    `[0, ..., n - 1]` with diagonal constraints.
-3. Test column conflicts in $O(1)$ with a boolean array `col_reserved` of size `n`.
-4. Test diagonal conflicts in $O(1)$ using the geometry of chessboard diagonals:
+3. Test column conflicts in `O(1)` with a boolean array `col_reserved` of size `n`.
+4. Test diagonal conflicts in `O(1)` using the geometry of chessboard diagonals:
    - Main diagonals (`\`): squares `(r, c)` have constant `r - c`. Since `r - c` ranges from
      `-(n - 1)` to `n - 1`, index into an array `main_diagonal_reserved` of size `2n - 1` using
      `r - c + n - 1`.
@@ -35,15 +35,15 @@ This problem is presented in three iterative steps:
 1. [`verbose_inefficient_solution.py`](verbose_inefficient_solution.py): intuitive baseline testing
    rows, columns, and all four diagonal directions via ray-casting.
 2. [`fair_solution.py`](fair_solution.py): honors the row-by-row recursion invariant (dropping
-   redundant row checks and downward diagonal checks) and uses `col_reserved` for $O(1)$ column checks.
+   redundant row checks and downward diagonal checks) and uses `col_reserved` for `O(1)` column checks.
 3. [`solution.py`](solution.py) / [`solution.cpp`](solution.cpp): optimal solution replacing
-   diagonal ray-casting with $O(1)$ mathematical index lookups (`main_diagonal_reserved` and
+   diagonal ray-casting with `O(1)` mathematical index lookups (`main_diagonal_reserved` and
    `anti_diagonal_reserved`).
 
 ## Solution
 
 [`solution.py`](solution.py) / [`solution.cpp`](solution.cpp): inner recursive backtracking row by row,
-with $O(1)$ column and diagonal pruning checks.
+with `O(1)` column and diagonal pruning checks.
 
 `backtrack(current_row)` places a queen in `current_row`:
 - If `current_row == n`, all `n` rows are safely filled. Convert the `board` into strings and

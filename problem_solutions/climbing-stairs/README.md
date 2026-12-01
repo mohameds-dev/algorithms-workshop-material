@@ -59,6 +59,6 @@ Two distinct tabular perspectives are provided:
 
 ## Complexity
 
-- **Time:** $O(n)$. Both formulations use a single loop with $O(1)$ operations per step.
-- **Space:** $O(n)$ for the `mem` array of size $n + 2$. Can be reduced to $O(1)$ auxiliary space
+- **Time:** `O(n)`. Both formulations use a single loop with `O(1)` operations per step.
+- **Space:** `O(n)` for the `mem` array of size `n + 2`. Can be reduced to `O(1)` auxiliary space
   by keeping only the last two values in rolling variables.

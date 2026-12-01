@@ -54,11 +54,11 @@ In `dfs(i, j)`, we mark `(i, j)` as visited, and recursively evaluate every neig
 ## Correctness
 
 - **Claim:** For any unvisited land cell `(i, j)`, `dfs(i, j)` visits every land cell in its connected component exactly once and returns the total number of cells in that component.
-- **Base case:** A single isolated land cell with no adjacent land neighbors has no valid neighbor branches, returning $1 + 0 = 1$.
+- **Base case:** A single isolated land cell with no adjacent land neighbors has no valid neighbor branches, returning `1 + 0 = 1`.
 - **Inductive step:** By the inductive hypothesis, each recursive call on an unvisited neighbor `(ni, nj)` correctly explores its remaining sub-component and returns its exact size. Since all visited cells are marked immediately upon entry, no cell is counted more than once. Summing these values plus 1 yields the total area of the component.
 - **Termination:** Because the grid is finite and each cell is marked visited on entry, every branch reaches visited cells or boundaries and terminates.
 
 ## Complexity
 
-- **Time:** $O(m \cdot n)$, where $m$ is rows and $n$ is columns. Every grid cell is processed by the outer loop once and traversed by DFS at most once.
-- **Space:** $O(m \cdot n)$ auxiliary space for the visited tracking structure and the recursion stack in the worst case (when the grid is entirely land).
+- **Time:** `O(m * n)`, where `m` is rows and `n` is columns. Every grid cell is processed by the outer loop once and traversed by DFS at most once.
+- **Space:** `O(m * n)` auxiliary space for the visited tracking structure and the recursion stack in the worst case (when the grid is entirely land).

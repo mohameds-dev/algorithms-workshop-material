@@ -17,9 +17,9 @@ Given an array of meeting time intervals consisting of start and end times `[[st
 
 1. In Meeting Rooms I, we checked whether 1 room was sufficient. Here, we must accommodate every single meeting.
 2. In what order should we process meetings? Processing them in chronological order of start times allows us to allocate rooms as meetings begin.
-3. When meeting $i$ starts, what condition allows it to reuse an existing room? An existing room can be reused if its previous meeting finished at or before $i.start$ (`room_end <= i.start`).
-4. If multiple rooms are free, which one should we reuse? Picking the room that freed up most recently ($\le i.start$) leaves earlier-freed rooms available for other meetings.
-5. If no existing room is free at $i.start$, we must open a new room.
+3. When meeting `i` starts, what condition allows it to reuse an existing room? An existing room can be reused if its previous meeting finished at or before `i.start` (`room_end <= i.start`).
+4. If multiple rooms are free, which one should we reuse? Picking the room that freed up most recently (`<= i.start`) leaves earlier-freed rooms available for other meetings.
+5. If no existing room is free at `i.start`, we must open a new room.
 
 </details>
 
@@ -31,7 +31,7 @@ Given an array of meeting time intervals consisting of start and end times `[[st
 - **Descending Multiset (`multiset<int, greater<>>`):** We maintain `room_available`, storing the time each currently occupied room becomes free, in descending order.
 - **Querying with `lower_bound`:**
   - In a descending multiset (`greater<>`), `lower_bound(x)` finds the first element where `element > x` is false, meaning `element <= x`.
-  - Because elements are ordered largest to smallest, the first element with `element <= x` is the **maximum (latest) available time $\le x$**.
+  - Because elements are ordered largest to smallest, the first element with `element <= x` is the **maximum (latest) available time `<= x`**.
   - If found (`it != room_available.end()`), we reuse this room by erasing the old time: `room_available.erase(it)`.
   - We then insert the meeting's finish time: `room_available.insert(i.end)`.
 - At the end, `room_available.size()` gives the total number of rooms allocated.
@@ -51,20 +51,20 @@ sort(intervals.begin(), intervals.end(), compareIntervals);
 
 ### Part 2: Searching for Room Availability in a Descending Multiset
 
-**Question:** Why does `room_available.lower_bound(i.start)` on `multiset<int, greater<>>` return the largest room end time that is $\le i.start$?
+**Question:** Why does `room_available.lower_bound(i.start)` on `multiset<int, greater<>>` return the largest room end time that is `<= i.start`?
 
 **Answer:**
-- By C++ specification, `lower_bound(x)` finds the first element $y$ where `comp(y, x)` is false.
-- Under `greater<>`, `comp(y, x)` is `y > x`. The condition is false when $y \le x$.
-- Since elements are stored in descending order (highest to lowest), the first element satisfying $y \le x$ is guaranteed to be the **maximum element $\le x$**.
-- This enables $O(\log k)$ lookup of the best compatible room and immediate $O(\log k)$ update.
+- By C++ specification, `lower_bound(x)` finds the first element `y` where `comp(y, x)` is false.
+- Under `greater<>`, `comp(y, x)` is `y > x`. The condition is false when `y <= x`.
+- Since elements are stored in descending order (highest to lowest), the first element satisfying `y <= x` is guaranteed to be the **maximum element `<= x`**.
+- This enables `O(log k)` lookup of the best compatible room and immediate `O(log k)` update.
 
 ## Complexity
 
-Let $n$ be the number of intervals:
+Let `n` be the number of intervals:
 
 - **Time:**
-  - Sorting $n$ intervals: $O(n \log n)$.
-  - For each interval, multiset `lower_bound`, `erase`, and `insert` take $O(\log k)$ time, where $k \le n$ is the number of allocated rooms.
-  - Overall time: $O(n \log n)$.
-- **Space:** $O(n)$ auxiliary space to store the room end times in the multiset.
+  - Sorting `n` intervals: `O(n log n)`.
+  - For each interval, multiset `lower_bound`, `erase`, and `insert` take `O(log k)` time, where `k <= n` is the number of allocated rooms.
+  - Overall time: `O(n log n)`.
+- **Space:** `O(n)` auxiliary space to store the room end times in the multiset.

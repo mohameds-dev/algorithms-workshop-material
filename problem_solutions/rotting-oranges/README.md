@@ -32,7 +32,7 @@ Return the minimum number of minutes that must elapse until no cell has a fresh 
 
 ## Analogy: Multi-Point Wildfire Outbreak
 
-Imagine a dry forest grid where fresh trees are ready to burn, and lightning has simultaneously struck several trees in different locations at time $t = 0$.
+Imagine a dry forest grid where fresh trees are ready to burn, and lightning has simultaneously struck several trees in different locations at time `t = 0`.
 
 - If you simulated fire spreading using DFS, you would follow one spark deep down a narrow path for miles, pretending minutes pass linearly, while ignoring that all the other lightning fires were spreading simultaneously!
 - BFS (Breadth-First Search) models physical time properly: every burning tree spreads fire to all of its immediate neighbors in minute 1. In minute 2, that entire outer perimeter ignites the next ring, rippling outward in concentric waves.
@@ -54,10 +54,10 @@ Imagine a dry forest grid where fresh trees are ready to burn, and lightning has
 
 - **Claim:** Multi-source BFS computes the shortest unweighted distance (in minutes) from any initial rotten orange to every fresh orange.
 - **Initialization:** All sources at minute 0 are in the queue.
-- **Maintenance (BFS invariant):** The queue always contains vertices ordered non-decreasingly by distance. Because edge weights are uniform (1 minute per step), when a fresh orange is first popped or updated with distance $d + 1$, no shorter path from any initial rotten orange exists.
+- **Maintenance (BFS invariant):** The queue always contains vertices ordered non-decreasingly by distance. Because edge weights are uniform (1 minute per step), when a fresh orange is first popped or updated with distance `d + 1`, no shorter path from any initial rotten orange exists.
 - **Termination:** The grid is finite. Each fresh orange is enqueued at most once when its distance drops from infinity to a finite number. When the queue is empty, all reachable fresh oranges have their minimum infection time determined.
 
 ## Complexity
 
-- **Time:** $O(m \cdot n)$, where $m$ is rows and $n$ is columns. Every cell is enqueued and dequeued at most once, and each cell explores 4 orthogonal neighbors.
-- **Space:** $O(m \cdot n)$ auxiliary space for the `minute_rotten` table and the queue.
+- **Time:** `O(m * n)`, where `m` is rows and `n` is columns. Every cell is enqueued and dequeued at most once, and each cell explores 4 orthogonal neighbors.
+- **Space:** `O(m * n)` auxiliary space for the `minute_rotten` table and the queue.

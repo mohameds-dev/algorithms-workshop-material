@@ -9,7 +9,7 @@ NeetCode: https://neetcode.io/problems/products-of-array-discluding-self
 
 ## Summary
 
-Given an integer array `nums`, return an array `answer` such that `answer[i]` is equal to the product of all elements of `nums` except `nums[i]`. You must write an algorithm that runs in $O(n)$ time and without using the division operation.
+Given an integer array `nums`, return an array `answer` such that `answer[i]` is equal to the product of all elements of `nums` except `nums[i]`. You must write an algorithm that runs in `O(n)` time and without using the division operation.
 
 ## Hints
 
@@ -40,12 +40,12 @@ Given an integer array `nums`, return an array `answer` such that `answer[i]` is
 
 ## Correctness
 
-- **Claim:** For every index $i \in [0, n - 1]$, `answer[i]` equals $\prod_{j \ne i} nums[j]$.
-- **Prefix Invariant:** For each index $k$, `prefix[k]` equals $\prod_{j=0}^{k} nums[j]$. Therefore `prefix[i - 1]` contains the product of all elements strictly to the left of $i$.
-- **Suffix Invariant:** For each index $k$, `suffix[k]` equals $\prod_{j=k}^{n-1} nums[j]$. Therefore `suffix[i + 1]` contains the product of all elements strictly to the right of $i$.
-- **Combination:** Multiplying `prefix[i - 1] * suffix[i + 1]` covers all indices $j \in [0, i - 1] \cup [i + 1, n - 1]$ without including index $i$, and without using division.
+- **Claim:** For every index `i` in `[0, n - 1]`, `answer[i]` equals the product of `nums[j]` over all `j != i`.
+- **Prefix Invariant:** For each index `k`, `prefix[k]` equals `nums[0] * nums[1] * ... * nums[k]`. Therefore `prefix[i - 1]` contains the product of all elements strictly to the left of `i`.
+- **Suffix Invariant:** For each index `k`, `suffix[k]` equals `nums[k] * nums[k + 1] * ... * nums[n - 1]`. Therefore `suffix[i + 1]` contains the product of all elements strictly to the right of `i`.
+- **Combination:** Multiplying `prefix[i - 1] * suffix[i + 1]` covers all indices in `[0, i - 1]` and `[i + 1, n - 1]` without including index `i`, and without using division.
 
 ## Complexity
 
-- **Time:** $O(n)$, three independent passes of length $n$ across the array.
-- **Space:** $O(n)$ auxiliary space to store the prefix and suffix arrays.
+- **Time:** `O(n)`, three independent passes of length `n` across the array.
+- **Space:** `O(n)` auxiliary space to store the prefix and suffix arrays.

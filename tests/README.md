@@ -95,4 +95,4 @@ This structure makes running tests straightforward:
 In addition to the self-tests in each solution file, standalone canonical algorithms in `algorithm_implementation/` are verified against reusable test suites:
 
 - `sorting/`: validates that the function sorts arbitrary inputs nondecreasingly.
-- `hanoi/`: simulates disk movements onto three stacks, verifying move legality, disk constraints, and the optimal $2^n - 1$ move count.
+- `hanoi/`: simulates disk movements onto three stacks, verifying move legality, disk constraints, and the optimal `2^n - 1` move count.

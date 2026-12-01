@@ -41,18 +41,18 @@ Given an array of CPU `tasks` represented by uppercase English letters and a non
 
 ## Correctness
 
-- **Claim:** The simulation produces a valid schedule respecting the cooldown constraint $n$, and greedy selection of the highest remaining count minimizes total intervals.
+- **Claim:** The simulation produces a valid schedule respecting the cooldown constraint `n`, and greedy selection of the highest remaining count minimizes total intervals.
 - **Initialization:** At `cur_time = 0`, the max-heap contains all initial positive task counts, `wait_q` is empty, no task has executed, and cooldown constraints are vacuously satisfied.
 - **Maintenance:** In each step at `cur_time`:
-  - An available task is chosen only from the max-heap. Since any task currently cooling down is held in `wait_q`, no task executes within $n$ steps of its prior execution.
-  - When a task executes, its next allowed execution time is set to `cur_time + n`. It cannot re-enter the max-heap until `cur_time` reaches `ready_time`, guaranteeing at least $n$ units of separation.
+  - An available task is chosen only from the max-heap. Since any task currently cooling down is held in `wait_q`, no task executes within `n` steps of its prior execution.
+  - When a task executes, its next allowed execution time is set to `cur_time + n`. It cannot re-enter the max-heap until `cur_time` reaches `ready_time`, guaranteeing at least `n` units of separation.
   - If no task is available in the max-heap, the CPU idles for 1 unit while waiting for cooling tasks.
   - By scheduling the task with the highest remaining frequency, we maximize the opportunity to interleave other tasks during its cooldown, minimizing required idle cycles.
 - **Termination:** The loop terminates when both the max-heap and `wait_q` are empty, meaning every instance of every task has executed. `cur_time` equals the exact number of executed task slots plus idle slots.
 
 ## Complexity
 
-Let $N$ be the total number of tasks in `tasks`, and let $k$ be the number of distinct task types ($k \le 26$):
+Let `N` be the total number of tasks in `tasks`, and let `k` be the number of distinct task types (`k <= 26`):
 
-- **Time:** $O(N)$ effective time. Frequency counting takes $O(N)$ time. The max-heap and queue contain at most $k \le 26$ elements, so each heap push and pop takes $O(\log 26) = O(1)$ time. The total number of intervals is at most $O(N \cdot n)$, with each interval processed in $O(1)$ operations.
-- **Space:** $O(1)$ auxiliary space, since the frequency counter, max-heap, and waiting queue store at most 26 elements.
+- **Time:** `O(N)` effective time. Frequency counting takes `O(N)` time. The max-heap and queue contain at most `k <= 26` elements, so each heap push and pop takes `O(log 26) = O(1)` time. The total number of intervals is at most `O(N * n)`, with each interval processed in `O(1)` operations.
+- **Space:** `O(1)` auxiliary space, since the frequency counter, max-heap, and waiting queue store at most 26 elements.

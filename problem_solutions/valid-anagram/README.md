@@ -17,7 +17,7 @@ Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `f
 
 1. If `len(s) != len(t)`, can `t` possibly be an anagram of `s`?
 2. If two words are anagrams, what can you say about the frequency of each character in both words?
-3. Instead of sorting (which costs $O(n \log n)$ time), can you count character occurrences in $O(n)$ time using an array of size 26 or a hash map?
+3. Instead of sorting (which costs `O(n log n)` time), can you count character occurrences in `O(n)` time using an array of size 26 or a hash map?
 4. You can increment character counts for `s` and decrement for `t` in a single pass. If all counts end at zero, the strings are anagrams.
 
 </details>
@@ -37,5 +37,5 @@ We first check if `s` and `t` have identical lengths; if not, return `false` imm
 
 ## Complexity
 
-- **Time:** $O(n)$, where $n$ is the length of `s`. We scan each string once and inspect 26 constant buckets.
-- **Space:** $O(1)$ auxiliary space, since the frequency table has a fixed size of 26 regardless of input size $n$.
+- **Time:** `O(n)`, where `n` is the length of `s`. We scan each string once and inspect 26 constant buckets.
+- **Space:** `O(1)` auxiliary space, since the frequency table has a fixed size of 26 regardless of input size `n`.

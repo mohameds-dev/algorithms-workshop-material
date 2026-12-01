@@ -46,9 +46,9 @@ The recursive DFS visits `(i, j)`, adds it to our visited tracker, and recurses 
 - **Claim:** The final counter equals the exact number of connected components of `'1'`s in the grid.
 - **Base case:** If the grid contains only water `'0'`, no DFS is triggered, returning 0.
 - **Inductive step:** Every time the outer loop encounters an unvisited `'1'`, that cell cannot be connected to any previously visited component (otherwise it would have already been marked visited). Thus, it belongs to a new, distinct island. The DFS then exhausts all reachable land cells in that component before returning.
-- **Termination:** The grid is finite ($m \times n$). Because each cell is marked visited on its first exploration and visited cells are never revisited, the traversal is guaranteed to terminate.
+- **Termination:** The grid is finite (`m * n`). Because each cell is marked visited on its first exploration and visited cells are never revisited, the traversal is guaranteed to terminate.
 
 ## Complexity
 
-- **Time:** $O(m \cdot n)$, where $m$ is the number of rows and $n$ is the number of columns. Every cell is examined by the outer loop once, and each land cell is visited at most once during DFS.
-- **Space:** $O(m \cdot n)$ to maintain the visited tracker and the recursion call stack in the worst case (e.g. a grid completely filled with land).
+- **Time:** `O(m * n)`, where `m` is the number of rows and `n` is the number of columns. Every cell is examined by the outer loop once, and each land cell is visited at most once during DFS.
+- **Space:** `O(m * n)` to maintain the visited tracker and the recursion call stack in the worst case (e.g. a grid completely filled with land).
