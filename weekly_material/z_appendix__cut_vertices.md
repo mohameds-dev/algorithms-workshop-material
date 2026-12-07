@@ -26,7 +26,12 @@ Suppose we are given a Directed Acyclic Graph (DAG) `G = (V, E)` with:
 
 A vertex `v` (not in `{s, t}`) is called an **`(s, t)`-cut vertex** if **every** directed path from `s` to `t` passes through `v`. Equivalently, deleting `v` makes `t` unreachable from `s`.
 
-![Cut Vertex in DAG with Single Source and Sink](../misc_references/images/cut_vertex_in_dag.jpeg)
+<details>
+<summary>Problem Statement Reference Image</summary>
+
+<img src="../misc_references/images/cut_vertex_in_dag.jpeg" alt="Cut Vertex in DAG with Single Source and Sink" width="520" />
+
+</details>
 
 > **Why the unique source and sink hint matters:** If a DAG has exactly one source `s` and one sink `t`, then **every node lies on at least one `s ~> t` path**.
 > - Walking backward from any node cannot loop (the graph is a DAG) and can only stop at a node with in-degree 0, which must be `s`.
