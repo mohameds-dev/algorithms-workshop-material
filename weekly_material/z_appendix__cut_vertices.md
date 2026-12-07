@@ -1,11 +1,11 @@
-# Appendix: $(s, t)$-Cut Vertices in a DAG
+# Appendix: `(s, t)`-Cut Vertices in a DAG
 
 ## Overview
 
-This appendix explores finding **$(s, t)$-cut vertices** (bottleneck nodes) in a Directed Acyclic Graph (DAG) with a unique source $s$ and a unique sink $t$:
-1. **Problem Definition and Visual Intuition:** What an $(s, t)$-cut vertex is, why the unique source and sink matter, and walking through a concrete example.
-2. **Solution 1 (Baseline, $O(V(V + E))$):** Blocking one node at a time and running DFS from $s$ to see if $t$ is still reachable, with correctness proof.
-3. **Solution 2 (Optimized, $O(V + E)$):** Doing a single monotonic left-to-right sweep in topological order while tracking `farthest_node_seen`, with trace and correctness proof.
+This appendix explores finding **`(s, t)`-cut vertices** (bottleneck nodes) in a Directed Acyclic Graph (DAG) with a unique source `s` and a unique sink `t`:
+1. **Problem Definition and Visual Intuition:** What an `(s, t)`-cut vertex is, why the unique source and sink matter, and walking through a concrete example.
+2. **Solution 1 (Baseline, `O(V(V + E))`):** Blocking one node at a time and running DFS from `s` to see if `t` is still reachable, with correctness proof.
+3. **Solution 2 (Optimized, `O(V + E)`):** Doing a single monotonic left-to-right sweep in topological order while tracking `farthest_node_seen`, with trace and correctness proof.
 4. **Code Implementations:** Links to the standalone Python and C++20 solutions in `algorithm_implementation/dag-cut-vertices/`.
 
 Related sessions:
@@ -18,19 +18,19 @@ Related sessions:
 <details open>
 <summary>1. Problem Statement and Example Graph</summary>
 
-### What is an $(s, t)$-Cut Vertex?
+### What is an `(s, t)`-Cut Vertex?
 
-Suppose we are given a Directed Acyclic Graph (DAG) $G = (V, E)$ with:
-- a **unique source $s$** (the only vertex with in-degree 0), and
-- a **unique sink $t$** (the only vertex with out-degree 0).
+Suppose we are given a Directed Acyclic Graph (DAG) `G = (V, E)` with:
+- a **unique source `s`** (the only vertex with in-degree 0), and
+- a **unique sink `t`** (the only vertex with out-degree 0).
 
-A vertex $v \notin \{s, t\}$ is called an **$(s, t)$-cut vertex** if **every** directed path from $s$ to $t$ passes through $v$. Equivalently, deleting $v$ makes $t$ unreachable from $s$.
+A vertex `v` (not in `{s, t}`) is called an **`(s, t)`-cut vertex** if **every** directed path from `s` to `t` passes through `v`. Equivalently, deleting `v` makes `t` unreachable from `s`.
 
 ![Cut Vertex in DAG with Single Source and Sink](../misc_references/images/cut_vertex_in_dag.jpeg)
 
-> **Why the unique source and sink hint matters:** If a DAG has exactly one source $s$ and one sink $t$, then **every node lies on at least one $s \leadsto t$ path**.
-> - Walking backward from any node cannot loop (the graph is a DAG) and can only stop at a node with in-degree 0, which must be $s$.
-> - Walking forward from any node cannot loop and can only stop at a node with out-degree 0, which must be $t$.
+> **Why the unique source and sink hint matters:** If a DAG has exactly one source `s` and one sink `t`, then **every node lies on at least one `s ~> t` path**.
+> - Walking backward from any node cannot loop (the graph is a DAG) and can only stop at a node with in-degree 0, which must be `s`.
+> - Walking forward from any node cannot loop and can only stop at a node with out-degree 0, which must be `t`.
 
 ---
 
@@ -63,7 +63,7 @@ Looking at the diagram above, let's check which nodes are bottlenecks between `s
 - **`e`:** Both `c -> e` and `d -> e` funnel into `e`. If we remove `e`, neither `f`, `g`, nor `t` can be reached from `s`. **`e` IS a cut vertex** (highlighted with a thick border).
 - **`f` and `g`:** Two parallel branches between `e` and `t`. Removing either leaves the other path open to `t`. Neither is a cut vertex.
 
-So the $(s, t)$-cut vertices in this graph are **`b` and `e`**.
+So the `(s, t)`-cut vertices in this graph are **`b` and `e`**.
 
 </details>
 
@@ -74,12 +74,12 @@ So the $(s, t)$-cut vertices in this graph are **`b` and `e`**.
 
 ### Idea
 
-Directly test the definition: *"deleting $v$ makes $t$ unreachable from $s$."*
+Directly test the definition: *"deleting `v` makes `t` unreachable from `s`."*
 
-1. Loop over every candidate node $v \notin \{s, t\}$.
-2. Remove $v$ from the graph. In code, you do not need to copy or modify the adjacency list: simply **mark $v$ as `visited` before starting**, which forces DFS (or BFS) to never use $v$.
-3. Attempt to reach $t$ starting from $s$ using DFS.
-4. Repeat for every node $v$, and whenever you **cannot** reach $t$, $v$ is a cut vertex.
+1. Loop over every candidate node `v` not in `{s, t}`.
+2. Remove `v` from the graph. In code, you do not need to copy or modify the adjacency list: simply **mark `v` as `visited` before starting**, which forces DFS (or BFS) to never use `v`.
+3. Attempt to reach `t` starting from `s` using DFS.
+4. Repeat for every node `v`, and whenever you **cannot** reach `t`, `v` is a cut vertex.
 
 ### Tracing on the Example Graph
 
@@ -111,23 +111,23 @@ function find_cut_vertices_baseline(V, adj, s, t):
 
 ### Correctness Proof
 
-- **Claim:** For any candidate vertex $v \notin \{s, t\}$, running DFS from $s$ with `visited` initialized to $\{v, s\}$ reaches $t$ **if and only if** $v$ is **not** an $(s, t)$-cut vertex (equivalently, DFS fails to reach $t$ if and only if $v$ is an $(s, t)$-cut vertex).
+- **Claim:** For any candidate vertex `v` not in `{s, t}`, running DFS from `s` with `visited` initialized to `{v, s}` reaches `t` **if and only if** `v` is **not** an `(s, t)`-cut vertex (equivalently, DFS fails to reach `t` if and only if `v` is an `(s, t)`-cut vertex).
 
 - **Why marking `v` as `visited` simulates deleting `v`:**
   - Because `v` is placed in `visited` before DFS starts, the search can never step onto `v` or follow any outgoing edge from `v`.
-  - All other vertices $u \in V - \{v, s\}$ begin unvisited, and all edges not touching `v` remain intact.
-  - Therefore, DFS visits the exact same set of vertices from $s$ as running DFS on the reduced graph $G - \{v\}$.
+  - All other vertices `u` in `V - {v, s}` begin unvisited, and all edges not touching `v` remain intact.
+  - Therefore, DFS visits the exact same set of vertices from `s` as running DFS on the reduced graph `G - {v}`.
 
 - **Both directions:**
-  - **If DFS reaches $t$:** Following the parent/discovery chain from $s$ to $t$ produces a valid path $s \leadsto t$ in $G$ that never uses $v$. Because at least one $s \leadsto t$ path avoids $v$, $v$ is **not** an $(s, t)$-cut vertex.
-  - **If DFS does not reach $t$:** Since DFS explores every vertex reachable from $s$ in a finite graph, failing to visit $t$ proves that no $s \leadsto t$ path exists in $G - \{v\}$. Thus every $s \leadsto t$ path in $G$ must pass through $v$, so $v$ **is** an $(s, t)$-cut vertex.
+  - **If DFS reaches `t`:** Following the parent/discovery chain from `s` to `t` produces a valid path `s ~> t` in `G` that never uses `v`. Because at least one `s ~> t` path avoids `v`, `v` is **not** an `(s, t)`-cut vertex.
+  - **If DFS does not reach `t`:** Since DFS explores every vertex reachable from `s` in a finite graph, failing to visit `t` proves that no `s ~> t` path exists in `G - {v}`. Thus every `s ~> t` path in `G` must pass through `v`, so `v` **is** an `(s, t)`-cut vertex.
 
-- **Completeness across all candidates:** Resetting `visited` and repeating this test for every $v \in V - \{s, t\}$ checks each candidate independently and returns the exact set of $(s, t)$-cut vertices.
+- **Completeness across all candidates:** Resetting `visited` and repeating this test for every `v` in `V - {s, t}` checks each candidate independently and returns the exact set of `(s, t)`-cut vertices.
 
 ### Complexity
 
-- **Time:** $O(V(V + E))$. Each DFS takes $O(V + E)$, and we run it once for each of the $V - 2$ candidate vertices.
-- **Space:** $O(V)$ for the `visited` array/set and DFS call stack.
+- **Time:** `O(V(V + E))`. Each DFS takes `O(V + E)`, and we run it once for each of the `V - 2` candidate vertices.
+- **Space:** `O(V)` for the `visited` array/set and DFS call stack.
 
 </details>
 
@@ -138,8 +138,8 @@ function find_cut_vertices_baseline(V, adj, s, t):
 
 ### The Algorithm
 
-1. **Topological Sort ($O(V + E)$):** Run topological sort (such as Kahn's algorithm) on the DAG. Because `s` is the unique source and `t` is the unique sink, this gives a sequence of visiting all nodes starting from `s` (at position `1`) and ending at `t` (at position `n`).
-2. **Track `farthest_node_seen` ($O(V + E)$):**
+1. **Topological Sort (`O(V + E)`):** Run topological sort (such as Kahn's algorithm) on the DAG. Because `s` is the unique source and `t` is the unique sink, this gives a sequence of visiting all nodes starting from `s` (at position `1`) and ending at `t` (at position `n`).
+2. **Track `farthest_node_seen` (`O(V + E)`):**
    - Let's define `position[node]` as the position (index, 1-indexed) of a node in the topologically sorted sequence (for example, if the sequence is `[s, a, b, ...]`, then `position['s'] = 1`, `position['a'] = 2`, `position['b'] = 3`, and so on).
    - Let's define `farthest_node_seen` (initially set to `1`) as a variable that tracks the farthest position seen so far, or the **"frontier"**, on our sweep from `s` to `t`.
    - Run a `for` loop over that sequence (`i` from `1` to `n`):
@@ -184,33 +184,32 @@ Output: **`['b', 'e']`**.
 
 ### Correctness Proof
 
-- **Claim:** Let $v_1, v_2, \dots, v_n$ be any valid topological order of $G$, where $v_1 = s$ and $v_n = t$. For every $i \in \{2, \dots, n - 1\}$, vertex $v_i$ is an $(s, t)$-cut vertex if and only if at the moment the loop reaches index $i$, `farthest_node_seen == i`.
+- **Claim:** Let `v_1, v_2, ..., v_n` be any valid topological order of `G`, where `v_1 = s` and `v_n = t`. For every `i` in `2 .. n - 1`, vertex `v_i` is an `(s, t)`-cut vertex if and only if at the moment the loop reaches index `i`, `farthest_node_seen == i`.
 
 - **Setup:**
-  - Because $s$ is the unique source and $t$ is the unique sink, every vertex lies on some $s \leadsto t$ path, so $s$ must appear first ($v_1 = s$) and $t$ must appear last ($v_n = t$).
-  - For any $i \in \{2, \dots, n - 1\}$, split the remaining vertices around $v_i$ into:
-    - $L = \{v_1, \dots, v_{i-1}\}$ (contains $s$)
-    - $R = \{v_{i+1}, \dots, v_n\}$ (contains $t$)
-  - By the topological sort property, every directed edge $v_a \to v_b$ satisfies $a < b$.
-  - When the sweep arrives at index $i$, `farthest_node_seen` equals:
-    $$\max \{ b : \text{there is an edge } v_a \to v_b \text{ with } a < i \}$$
-  - Since $v_i$ has at least one incoming edge from $L$, `farthest_node_seen >= i` always holds.
+  - Because `s` is the unique source and `t` is the unique sink, every vertex lies on some `s ~> t` path, so `s` must appear first (`v_1 = s`) and `t` must appear last (`v_n = t`).
+  - For any `i` in `2 .. n - 1`, split the remaining vertices around `v_i` into:
+    - `L = {v_1, ..., v_{i-1}}` (contains `s`)
+    - `R = {v_{i+1}, ..., v_n}` (contains `t`)
+  - By the topological sort property, every directed edge `v_a -> v_b` satisfies `a < b`.
+  - When the sweep arrives at index `i`, `farthest_node_seen` equals `max(b)` over all edges `v_a -> v_b` with `a < i`.
+  - Since `v_i` has at least one incoming edge from `L`, `farthest_node_seen >= i` always holds.
 
-- **Case 1 (`i < farthest_node_seen` implies $v_i$ is NOT a cut vertex):**
-  - Since `farthest_node_seen > i`, there exists at least one edge $v_a \to v_b$ with $a < i < b$ (a bridge edge jumping from $L$ straight into $R$).
-  - Because every vertex lies on an $s \leadsto t$ path, there is a path $s \leadsto v_a$ (which stays inside indices $\le a < i$) and a path $v_b \leadsto t$ (which stays inside indices $\ge b > i$).
-  - Joining $s \leadsto v_a \to v_b \leadsto t$ forms a valid path from $s$ to $t$ that completely avoids $v_i$. Thus $v_i$ is not a cut vertex.
+- **Case 1 (`i < farthest_node_seen` implies `v_i` is NOT a cut vertex):**
+  - Since `farthest_node_seen > i`, there exists at least one edge `v_a -> v_b` with `a < i < b` (a bridge edge jumping from `L` straight into `R`).
+  - Because every vertex lies on an `s ~> t` path, there is a path `s ~> v_a` (which stays inside indices `<= a < i`) and a path `v_b ~> t` (which stays inside indices `>= b > i`).
+  - Joining `s ~> v_a -> v_b ~> t` forms a valid path from `s` to `t` that completely avoids `v_i`. Thus `v_i` is not a cut vertex.
 
-- **Case 2 (`i == farthest_node_seen` implies $v_i$ IS a cut vertex):**
-  - If `farthest_node_seen == i`, then no edge starting in $L$ lands at an index greater than $i$.
-  - Therefore, there is no edge going directly from $L$ to $R$.
-  - Any path starting at $s \in L$ and ending at $t \in R$ must eventually leave $L$; since all edges from $L$ land in $L \cup \{v_i\}$, that path is forced to enter $v_i$ before reaching $R$.
-  - Hence every $s \leadsto t$ path passes through $v_i$, making $v_i$ an $(s, t)$-cut vertex.
+- **Case 2 (`i == farthest_node_seen` implies `v_i` IS a cut vertex):**
+  - If `farthest_node_seen == i`, then no edge starting in `L` lands at an index greater than `i`.
+  - Therefore, there is no edge going directly from `L` to `R`.
+  - Any path starting at `s` in `L` and ending at `t` in `R` must eventually leave `L`; since all edges from `L` land in `L union {v_i}`, that path is forced to enter `v_i` before reaching `R`.
+  - Hence every `s ~> t` path passes through `v_i`, making `v_i` an `(s, t)`-cut vertex.
 
 ### Complexity
 
-- **Time:** $O(V + E)$ for topological sort plus $O(V + E)$ for the sweep (each vertex and edge is inspected once), for **$O(V + E)$ total**.
-- **Space:** $O(V)$ to store the topological order, `in_degree`, and `position` lookup.
+- **Time:** `O(V + E)` for topological sort plus `O(V + E)` for the sweep (each vertex and edge is inspected once), for **`O(V + E)` total**.
+- **Space:** `O(V)` to store the topological order, `in_degree`, and `position` lookup.
 
 </details>
 
